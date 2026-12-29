@@ -1066,25 +1066,27 @@
         ctx.restore();
       }
 
+      // Official 4-frame C64 swinging alarm bell sprite sheet (18x12 per frame)
+      const bellSprite = new Image();
+      bellSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAMCAYAAADBJPs9AAAAmUlEQVR42u1W2w3AIAgE43gO4Wgdovu1X02M6QPvNMG2/CIcj0MQ+QWXVZbt677inTJJ1tpBkqxvavpTPgEBKEFaulnbstgtxUCxlaWghVFnPlqZiPpg4w8MXWcYNzbGgAAkycoCo6OCFukqD7pAI0bD+i9Y9KPZFD1Tv3zTc7V3X4tHcMjGQmytrKwxEFs3R5nHQ9EtK2eSHTN7eiasLyZBAAAAAElFTkSuQmCC';
+      const BELL_SEQ = [0, 1, 2, 3, 2, 1];
+
       function drawBell(b) {
-        const swing = Math.sin(animTime * 9) * 0.2;
-        ctx.save();
-        ctx.translate(b.x, b.y);
-        ctx.rotate(swing);
-        ctx.fillStyle = '#b400a0';
-        ctx.beginPath();
-        ctx.moveTo(-4, -5);
-        ctx.lineTo(5.5, 0);
-        ctx.lineTo(-4, 5);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = '#701a75';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(-4, -1);
-        ctx.lineTo(-4, 7);
-        ctx.stroke();
-        ctx.restore();
+        const frameIdx = BELL_SEQ[Math.floor(animTime * 10) % BELL_SEQ.length];
+        const drawW = 15;
+        const drawH = Math.round(drawW * (12 / 18));
+        if (bellSprite.complete && bellSprite.naturalWidth > 0) {
+          ctx.drawImage(
+            bellSprite,
+            frameIdx * 18, 0, 18, 12,
+            b.x - drawW / 2, b.y - drawH / 2, drawW, drawH
+          );
+        } else {
+          ctx.fillStyle = '#b400a0';
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       // Official 8-frame C64 Horace sprite sheet (right x2, down x2, left x2, up x2; 18x18 per frame)
