@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Hungry Horace" />
   <meta name="theme-color" content="#0b1220" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='14' r='10' fill='%23b400a0' stroke='%23701a75' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23fff'/%3E%3Ccircle cx='20' cy='12' r='3' fill='%23fff'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%23000'/%3E%3Ccircle cx='20' cy='12' r='1.4' fill='%23000'/%3E%3Crect x='10' y='23' width='3' height='6' rx='1.5' fill='%23b400a0'/%3E%3Crect x='19' y='23' width='3' height='6' rx='1.5' fill='%23b400a0'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='14' r='10' fill='%230000d8' stroke='%23000080' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23fff'/%3E%3Ccircle cx='20' cy='12' r='3' fill='%23fff'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%23000'/%3E%3Ccircle cx='20' cy='12' r='1.4' fill='%23000'/%3E%3Crect x='10' y='23' width='3' height='6' rx='1.5' fill='%230000d8'/%3E%3Crect x='19' y='23' width='3' height='6' rx='1.5' fill='%230000d8'/%3E%3C/svg%3E" />
   <title>Hungry Horace</title>
   <style>
     :root {
@@ -66,8 +66,8 @@
     }
 
     .hud {
-      background: #f8f8f8;
-      border: 2px solid #0000c0;
+      background: #c8c8c8;
+      border: 2px solid #000000;
       border-radius: 12px;
       padding: 7px 12px;
       display: flex;
@@ -75,7 +75,7 @@
       justify-content: space-between;
       gap: 8px;
       font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-      color: #368f1e;
+      color: #000000;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
@@ -96,8 +96,8 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .hud-label { color: #54b430; font-size: 12px; }
-    .hud-val { color: #2b7518; font-size: 16px; font-weight: 900; }
+    .hud-label { color: #000000; font-size: 12px; }
+    .hud-val { color: #000000; font-size: 16px; font-weight: 900; }
 
     .hud-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
@@ -133,7 +133,7 @@
     .panic-badge {
       padding: 2px 9px;
       border-radius: 999px;
-      background: #b400a0;
+      background: #d80000;
       color: #ffffff;
       font-weight: 900;
       font-size: 11px;
@@ -153,12 +153,12 @@
     }
 
     .flowers-left { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
-    .flower-dot { color: #54b430; font-size: 15px; line-height: 1; font-weight: 900; }
+    .flower-dot { color: #00a800; font-size: 15px; line-height: 1; font-weight: 900; }
 
     .stage-wrap {
       position: relative;
-      background: #f8f8f8;
-      border: 2px solid #cbd5e1;
+      background: #c8c8c8;
+      border: 2px solid #000000;
       border-radius: 14px;
       padding: 6px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
@@ -170,7 +170,7 @@
       width: 100%;
       height: auto;
       border-radius: 8px;
-      background: #f8f8f8;
+      background: #c8c8c8;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
@@ -187,7 +187,7 @@
       text-align: center;
       padding: 18px;
       gap: 8px;
-      background: rgba(248, 248, 248, 0.93);
+      background: rgba(200, 200, 200, 0.94);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
     }
@@ -198,7 +198,7 @@
       text-transform: uppercase;
       letter-spacing: 0.18em;
       font-weight: 900;
-      color: #54b430;
+      color: #007000;
     }
 
     .overlay-title {
@@ -207,7 +207,7 @@
       line-height: 1.05;
       font-weight: 900;
       letter-spacing: -0.02em;
-      color: #0000c0;
+      color: #0000d8;
     }
 
     .overlay-desc {
@@ -218,15 +218,15 @@
       max-width: 320px;
     }
 
-    .hl-mag { color: #b400a0; font-weight: 800; }
-    .hl-grn { color: #368f1e; font-weight: 800; }
-    .hl-org { color: #bc4000; font-weight: 800; }
+    .hl-mag { color: #d80000; font-weight: 800; }
+    .hl-grn { color: #000000; font-weight: 800; }
+    .hl-org { color: #000000; font-weight: 800; }
 
     .overlay-stats {
       font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
       font-size: 14px;
       font-weight: 900;
-      color: #0000c0;
+      color: #0000d8;
       font-variant-numeric: tabular-nums;
     }
 
@@ -235,7 +235,7 @@
       padding: 11px 34px;
       border-radius: 999px;
       border: 2px solid #701a75;
-      background: #b400a0;
+      background: #d80000;
       color: #ffffff;
       font-weight: 900;
       font-size: 16px;
@@ -244,11 +244,11 @@
       touch-action: manipulation;
       position: relative;
       z-index: 2;
-      box-shadow: 0 4px 14px rgba(180, 0, 160, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 216, 0.35);
       animation: pulseSoft 1.8s ease-in-out infinite;
       transition: transform 0.08s ease, background 0.12s ease;
     }
-    .start-btn:hover { background: #8f0080; }
+    .start-btn:hover { background: #0000a0; }
     .start-btn:active { transform: scale(0.95); }
 
     .control-hint { margin: 2px 0 0; font-size: 11.5px; color: #475569; }
@@ -289,7 +289,7 @@
       align-items: center;
       justify-content: center;
     }
-    .dpad-center-dot { width: 16px; height: 16px; border-radius: 999px; background: #b400a0; }
+    .dpad-center-dot { width: 16px; height: 16px; border-radius: 999px; background: #0000d8; }
 
     @keyframes pulseSoft {
       0%, 100% { transform: scale(1); }
@@ -306,12 +306,12 @@
           <span id="passesVal" class="hud-val">4</span>
         </div>
         <div class="hud-item">
-          <span class="hud-label">HIGH</span>
-          <span id="hiVal" class="hud-val">0</span>
+          <span class="hud-label">SCORE</span>
+          <span id="scoreVal" class="hud-val">00000</span>
         </div>
         <div class="hud-item">
-          <span class="hud-label">SCORE</span>
-          <span id="scoreVal" class="hud-val">0</span>
+          <span class="hud-label">BEST</span>
+          <span id="hiVal" class="hud-val">00000</span>
         </div>
       </div>
 
@@ -354,10 +354,10 @@
       <canvas id="gameCanvas" width="640" height="368"></canvas>
 
       <div id="overlay" class="overlay">
-        <div id="overlayBadge" class="overlay-badge">Classic C64 / Spectrum</div>
+        <div id="overlayBadge" class="overlay-badge">1982 ZX Spectrum</div>
         <h1 id="overlayTitle" class="overlay-title">HUNGRY HORACE</h1>
         <p id="overlayDesc" class="overlay-desc">
-          All 4 classic parks! Eat <span class="hl-grn">flowers</span> (+10), grab the <span class="hl-mag">bell</span> (+100) to throw out guards (+100), grab dropped fruit (+100), and escape via the <span class="hl-org">exit &rarr;</span> anytime!
+          Original 1982 ZX Spectrum look! Eat <span class="hl-grn">flowers</span> (+10), ring the <span class="hl-mag">bell</span> (+100) to throw out guards (+100), grab dropped fruit (+100), and escape via the <span class="hl-org">exit &rarr;</span> anytime!
         </p>
         <div id="overlayStats" class="overlay-stats hidden"></div>
         <button id="startBtn" class="start-btn" type="button">PLAY</button>
@@ -398,7 +398,7 @@
       const RADIUS = 5;
       const STORAGE_HI = 'hungry_horace_hi_v3';
 
-      const LEVELS = [{"name": "Level 1", "wrapY": false, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADkElEQVR42u3dQVLqQBQFULGyMJfOznCgFBgryiDpfnn3nInF4H+LdHP7dgvh7Q0AAAAAAAAAAAAA4GQuXz+uN5cCyPJxeXcRgFTLOhFdEqC3x45XAwQ0wK2EBOjh9w5XAwQ0wFcTE+Bctne0GmCZAXoepPVjjB9HEICAAAQQgAACEEAAAghAAAEIIAABBCCAAAQQgAACEEAAAghAAAEIIAABxlvG/JrON4esftfs7jfm7H7X8uQbqx4/thogoAFara2iGL+01qsBAhpg14S3QjsD1IaMpQYIUKMBpqzeGhLGr3LLXUywipNcaBk/bIEBBCCAAAQQgAACEEAAAghAAAEIIAABBCCAAAQQgIAABBCAAAIQQAAC9NTkhqjJ351a2V43BjW+vcdXAwTQANNXJI3c+NpxaYAAGmD6CqWBG187LA0QQANMX7E0buNrR6UBAghAAAEIIAABBCCAAAQQgAACEEAAAsEWl4Dj+MwuGiCABkgKn9FFAwTQAEnhzA8NEEADJIUzPzRAAAEIIAABBCCAAAQQgAACEEAAAoz1/Ubo9RtZvbEVGGVe/vgkSASf0d3nhYktMECvLTAaDRqzBgigAaLhaMhogAAaIBqPRowGCKABomEYNw1dAwTQALGiGyc7Bg0QQAPECm9c7BA0QAANECu+cbAjKBWA9wG4T4T1Y8AC0W/hbt4ArayYv9r5NmeAQPoW2KoB5m8eDRDQAHtwZoL5qw1rgAApDdCZCeYvGiBAWgNkrllnV5oTGiCABshsoxqZv5aiAQJogFRzVENz5ocGCKABUt1ejc2ZHxoggAaIhlTjeTuT1AABNEDmS2kkvsMDDRBAAySloTjzQwME0ABJaSzO/NAAATRAK3SameP7V/s0787e/jVAQAO0WmB8zbM0GiCgAfbibKa3keP73PbMq25tWwMENECrB8bXPEqjAQICEEAAAghAAAEIIAABBCCAAAQQgAACEEAAAghAAAEIIAABBCCAAAQQgDDB9fbzdvfrx3S1uASvvDhm2uNuxF7MufPn7HwnCIAG2HEF8lzMH+bRAAENkC0dzgCrPSfzhxoNWgMENEDmrECem/lD+wBcT4K9J8XR/z/QZxF6PLYFBmIJQEAAAghAAAEIIAABBCCAAAQQgAACEEAAAghAAAEIIAABBCBAIb4XFcjLt+X/fwhgCwzQykYDdEt5QAMESGmAzvwADRAAgK4+AfFkqAffwBcUAAAAAElFTkSuQmCC", "flowers": [[18, 21], [42, 21], [66, 21], [90, 21], [114, 21], [138, 21], [162, 21], [186, 21], [234, 21], [258, 21], [282, 21], [306, 21], [18, 45], [42, 45], [66, 45], [90, 45], [114, 45], [138, 45], [162, 45], [186, 45], [210, 45], [234, 45], [258, 45], [282, 45], [306, 45], [18, 69], [42, 69], [282, 69], [306, 69], [18, 93], [42, 93], [282, 93], [306, 93], [162, 101], [114, 109], [138, 109], [186, 109], [210, 109], [18, 117], [42, 117], [66, 117], [90, 117], [234, 117], [258, 117], [282, 117], [306, 117], [18, 141], [42, 141], [66, 141], [90, 141], [114, 141], [138, 141], [186, 141], [210, 141], [234, 141], [258, 141], [282, 141], [306, 141], [18, 165], [42, 165], [66, 165], [90, 165], [114, 165], [162, 165], [186, 165], [210, 165], [234, 165], [258, 165], [282, 165], [306, 165]], "bell": [138, 167], "entry": [4, 96], "exit": [316, 168], "horace": [16, 96], "guards": [[28, 168], [36, 88]]}, {"name": "Level 2", "wrapY": true, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADWUlEQVR42u3d22qjUBSA4bT4YH1038xcpFIiSMCqex2+D4YhNx3Gw7+XUnYeD/i3eXn92fsc/efT1bdDAAgggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCDA7abXXzaX5Kifr7H/vmuX49euCRDoPgFGWc0h2wRKPn9PDSZAwAS4V0iIPYG5Vjl+rZoAARNgzNUdok+gxLf/lGACBNoSQEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQABhpHl53zRz+7n7z69ruu8CIx67KRP93r32GjUBAiZAE4dVHbrdsyZAwARoArGaQ7x71TtAgEoToInExI2nhvYBpOZNcvZNc/XPpyuPwIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAAC3K/AhqiVdzvOsPFn9uNfeXNVO4GbAAHqToAVV/BMK7ft6Z0TEyCACdC01G3l9g7QuTABApgAreDdVm7vm5wDASTVDeKGAY/AgAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCDAYL/7AdovDhhl3RB47c7283U/f4rzn8/Kd/c6/l3Pbf5j7xEY6P4IbAXvwbF2Tj1RmAABYkyA3gE65qbaHOey3rE2AQImQCt4R469c9jtiSFcACFaRCwMXXgEBgQQQAABBBBAAAEEEEAAAeoEcF7ef9lx+xnABAgggAACCCCAAAIIIIAAAggggMD5/B7vUVONk49zcBWbo5oAAUyAVmicC0yAACbA8bwDdE5MtZgAAbpNgFZo5wbaBhCyLQTZFoa635vsERhoSwABAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQSIwH6AJLBusb/uQ7f93F3d/fqKB9D3eRAlrngEBjAB3j2yQ5THR0yAACbAs3nfQjSuSRMggAnwKt6zEJVr0wQIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCHCDDztC+74EPhm9o7JrFBMgwFkToO9JwASKCRCgywTofQrZJjDXLCZAgKMToPcomEAxAQIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAgggwPWeXfmWNa5UwkgAAAAASUVORK5CYII=", "flowers": [[18, 29], [42, 29], [66, 29], [90, 29], [114, 29], [138, 29], [186, 29], [210, 29], [234, 29], [258, 29], [282, 29], [306, 29], [18, 53], [42, 53], [66, 53], [90, 53], [114, 53], [138, 53], [162, 53], [186, 53], [210, 53], [234, 53], [258, 53], [282, 53], [18, 77], [42, 77], [66, 77], [90, 77], [114, 77], [138, 77], [162, 77], [186, 77], [210, 77], [234, 77], [258, 77], [282, 77], [306, 77], [18, 101], [42, 101], [66, 101], [90, 101], [114, 101], [138, 101], [162, 101], [186, 101], [210, 101], [234, 101], [258, 101], [282, 101], [306, 101], [18, 125], [42, 125], [66, 125], [90, 125], [114, 125], [138, 125], [186, 125], [210, 125], [234, 125], [258, 125], [282, 125], [306, 125], [18, 149], [42, 149], [66, 149], [90, 149], [114, 149], [138, 149], [186, 149], [210, 149], [234, 149], [258, 149], [282, 149], [306, 149]], "bell": [306, 55], "entry": [4, 96], "exit": [316, 80], "horace": [16, 96], "guards": [[12, 28], [228, 96]]}, {"name": "Level 3", "wrapY": false, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADuUlEQVR42u3bQVICMRCGUbDmYB6dm+FqnILCUkbCdOd/b6fLQJIvXXo6AYQ6WwIY7XK1BhV9nj8sApBqsQTwvuKwBrWKXAECChB4f4FwbIErQEABAscXCe8tbgcgEHbRbD87ABl6w0JlZoBALAXIwKcGKEAABUgKM0EUIIACJJWZIAoQQAH2ZaYFChBAAaYy0wIFCKAAU5kJggIEUICpzARBAQKUdbnejq22n5ftF0DfDc6eV5oCBGItz5yWQN/aQQEC/FSAKzMF6Mv+/WsVK0BAAe45PYG+9YMCBEo82R//nd7BBQgpGxAFCBBEAcI3MzMFCKAAIZWZoAIEUICQykxQAQIoQMYxc6pZaD6X2QtZAQIKEDeqYvY5pJWxAgQUIG5YhWzd08pYAQIKEDdubhFb59QyVoCAAnR7qDxI29sKEFCACgdI29MKEFCA45gBKmTmMN9eVoCAAlQ4QNoeVoCAAqQi81MvCBQggAJUPYACBFCAczHzU8MoQAAFqHIABQigAGFjZuploQABFCDKBmWsAAEUIMpGGaMAARQgykYZowABBehmUSYow9Q9qgABBahs3Kx4maRRgIACVDZuVrxM0vasAgTSC1DZuFnxMsmjAIH0AkQZKhMUIIACRNkoYxQggAJE2ShjFCCAAlQ2KGMUIIACBGXoZaEAARQgygZlrAABFCDKRhmjAAEUIMpGGaMAARQgqEPGvy4UIKAAgfkKBwUIoAChHjPAIwtZAQIKEJivcFCAAAqQUcyxUIAACpBU5lkoQAAFSCozQRQggAIklZkgChBAAfZlpgUKEEABpjLTAgUIoABTmQmCAgRQgKnMBEEBAvQtQDMt6Mv+VYAA+wpwZaYFfdm/ChBgXwGuzBSgL/tXAQLsK8CVmQL0Zf8qQIB9BQgVmGlZuzGFrAABBQgdbmxrYM1eWcUKEFCA0PEGx1r9p4YVIKAAYYYbHWv0TAUrQEABUvOGAsZRgIACpALzGlCAAAowlZkgKEAABZjKTBAUIEDfAjTTUnmgAAHSClDtAAoQILUAV2aCqhgUIEBaAaofQAECpBagWSCz8x2v/EpUgIACnOlUh5SCQQECdChA8xDS+M5XLmgFCCjAzqc4pBYMLzkA7z8kHxqgAJmCOZR64xEzQEABomhQzAoQQAGicBQyChBAAaJ4FDEKEMABCOAABHAAAjgAARyAAA5AAAcgQKED8HK9/WPQ+58B5vPLf4I4BEnm++8JDJBVgP5HlGS+/woQIKsAzTxI5vuvAAEAmNsXqvC3IIj2QToAAAAASUVORK5CYII=", "flowers": [[242, 13], [266, 13], [290, 13], [194, 21], [218, 21], [98, 29], [122, 29], [146, 29], [170, 29], [26, 37], [50, 37], [74, 37], [10, 53], [194, 53], [218, 53], [242, 53], [26, 61], [50, 61], [74, 61], [266, 61], [290, 61], [98, 69], [122, 69], [146, 69], [170, 77], [194, 77], [218, 77], [242, 85], [266, 85], [290, 85], [242, 109], [266, 109], [290, 109], [170, 117], [194, 117], [218, 117], [98, 125], [122, 125], [146, 125], [26, 133], [50, 133], [74, 133], [218, 141], [242, 141], [266, 141], [290, 141], [10, 149], [122, 149], [146, 149], [170, 149], [194, 149], [26, 165], [50, 165], [74, 165], [98, 165], [218, 165], [242, 165], [266, 165], [290, 165]], "bell": [306, 39], "entry": [4, 168], "exit": [316, 16], "horace": [16, 168], "guards": [[16, 40], [248, 140]]}, {"name": "Level 4", "wrapY": false, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADEklEQVR42u3d0YqjMBiG4Trkwrx078w5KCKNpiMdm+if54Fl6ckwpOzbry7o4wEAAAAAAAAAAAAAcDPD869pdhRAX8bhxyEAvUp5ER0JENv6jdcCBCzAUiEBYth+w7UAAQvwaDEB7qX8jTbth+7s8C2/wDjsv776zwcBifjv11dgoFsCCAgggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAgggwIUCOM2vNw3MXwNYgAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAII8H/JEUTw6c1rx8HZOT8LEMAC5N6OLhKPO3B+WICABUg0pYXimpXzwwIEEMDoxsFqcX4IIMCGa4Ch+d9K54cFCGAB9sJ1K+eHBQhgAfbCNSvnhwUIYAH2wjUr54cAAgE+gOp9IPkKDHRLAAEBBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAgIbcEBVorPQslu/fGNUCBCxAgGPOXmb5z6v3dD4LELAAAd7Ll9lZS3D5ufWfzmcBAhYgwL64z01OMd8gD7oGfAUGEEAAAQQQQEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEELizaX69HX7++r5SnDdojxujAhYgwFUWYJznigIWIIAF+F6854oCFiCABbjPMgMsQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEECgY3/cEfrbT1dzp+hzfPo+OX/nZwECWID1Ptk8t7ftonb+zg8LELAA632yuWZSR+l9dP7ODwsQYF2ArvnFtLyvzt/5YQECbBcgMVkuzg8LEMAC7IX/rXR+WIAAFmAvXLNyfliAABZgL1yzcn5YgAACCCCAAAIIIIAAAggIIIAAAggggAACCCCAAAIIIIAAAggggAAC3IMbogLB5Te8XV9bgICvwAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCBDfND//lF4D1O9Pav+LAfgKDFBVowWY36IawAIEiLoAXfMDLEAAAFr5BYR2gVuW7U8RAAAAAElFTkSuQmCC", "flowers": [[146, 29], [162, 29], [178, 29], [130, 37], [194, 37], [114, 45], [210, 45], [98, 61], [226, 61], [154, 69], [170, 69], [90, 77], [138, 77], [186, 77], [234, 77], [90, 93], [130, 93], [194, 93], [234, 93], [90, 109], [130, 109], [194, 109], [234, 109], [90, 125], [138, 125], [186, 125], [234, 125], [154, 133], [170, 133], [98, 141], [226, 141], [114, 157], [210, 157], [130, 165], [194, 165], [146, 173], [162, 173], [178, 173]], "bell": [306, 23], "entry": [4, 24], "exit": [316, 168], "horace": [16, 24], "guards": [[160, 40], [160, 148], [110, 96]]}];
+      const LEVELS = [{"name": "Level 1", "wrapY": false, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADlUlEQVR42u3dQXLiMBQEUJHygbj/KXyjZJGiynEBYWFL8u/3dixmpkCi1dKAaA0AAAAAAAAAAAAA4GJurbXW1vXbSwFEud9vX14FINWyT0QvCVDaZserAQIa4KuEBCjhyQ5XAwQ0wE8TE+BS3uxoNcBZBmg7SPvHGD9OIQABAQggAAEEIIAABBCAAAIQQAACCEAAAQggAAEEIIAABBCAAAIQQAAC9Ld0+VcqXw45+63Z1S/mrH5refLFqh3GVgMENECrtVUU45fWejVAQAOsmvDxK7QzQG3IWGqAAHM0wJTVW0PC+E3dchczbMJJLrSMH7bAAAIQQAACCEAAAQggAAEEIIAABBCAAAIQQAACCEBAAAIIQAABCCAAAYqqcSFq8m+nzuyoi0GNb+3x1QABNMD4FUkjN752XBoggAaYvkJp4MbXDksDBNAA01csjdv42lFpgAACEEAAAghAAAEIIAABBCCAAAQQgECwxUvAaXxnFw0QQAMkhe/oogECaICkcOaHBgigAZLCmR8aIIAABBCAAAIQQAACCEAAAQggAAE6+/0g9P6DrD7YCvQyMH98EySB7+ge88bEFhig1hYYjQaNWQME0ADRcDRkNEAADRCNRyNGAwTQANEwjJuGrgECaIBY0Y2THYMGCKABYoU3LnYIGiCABogV3zjYEUwVgI8BeEyE/WPAAlFw4a7dAK2smL/a+RvOAIHwLbBVA8zfQBogoAGW4MwE81cb1gABUhqgMxPMXzRAgLQGyFijzq40JzRAAA2Q0Xo1Mv9bigYIoAEym7MamjM/NEAADZDZHdXYnPmhAQJogGhIczxvZ5IaIIAGyHgpjcRveKABAmiApDQUZ35ogAAaICmNxZkfGiCABmiFTjNyfN+1T/Pu8u1fAwQ0QKsFxtc8S6MBAhpgKc5maus5vtu2Z16Va9saIKABWj0wvuZRGg0QEIAAAhBAAAIIQAABCCAAAQQggAAEEIAAAhBAAAIIQAABCCAAAQQggACE/tb1+8919/vHlLV4CT54c4x0xG3E3sy58+fq/CYIgAZYcgXyXMwfxtEAAQ2QFyqcAc72nMwfJmnQGiCgATJmBfLczB+qB+B+Ehw9Kc7++4E6i9DmsS0wEEsAAgIQQAACCEAAAQggAAEEIIAABBCAAAIQQAACCEAAAQggAAHm4XdRgcB8W/79gwC2wAC1PG+ArpQHNECAlAbozA/QAAEAKOsH6Nb7J/SM738AAAAASUVORK5CYII=", "flowers": [[18, 21], [42, 21], [66, 21], [90, 21], [114, 21], [138, 21], [162, 21], [186, 21], [234, 21], [258, 21], [282, 21], [306, 21], [18, 45], [42, 45], [66, 45], [90, 45], [114, 45], [138, 45], [162, 45], [186, 45], [210, 45], [234, 45], [258, 45], [282, 45], [306, 45], [18, 69], [42, 69], [282, 69], [306, 69], [18, 93], [42, 93], [282, 93], [306, 93], [162, 101], [114, 109], [138, 109], [186, 109], [210, 109], [18, 117], [42, 117], [66, 117], [90, 117], [234, 117], [258, 117], [282, 117], [306, 117], [18, 141], [42, 141], [66, 141], [90, 141], [114, 141], [138, 141], [186, 141], [210, 141], [234, 141], [258, 141], [282, 141], [306, 141], [18, 165], [42, 165], [66, 165], [90, 165], [114, 165], [162, 165], [186, 165], [210, 165], [234, 165], [258, 165], [282, 165], [306, 165]], "bell": [138, 167], "entry": [4, 96], "exit": [316, 168], "horace": [16, 96], "guards": [[28, 168]]}, {"name": "Level 2", "wrapY": true, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADX0lEQVR42u3dXW6rMBCAUbdiQdn/Krwj+lAhNUhJJQJmPHPOW15ydfn5PKDKaQ0+1fvael9ffo7+/ZT17RAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCDDc0lprNpfksMfj69Z/37XLB9euCRAoPgFGWc1htgmU+fx5ajABAibAV4WE0BOYa5UPrlUTIGACDLm6Q/QJlPjePCWYAIGyBBAQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAuFHv69OmmfvP1b8/sWXYBUY8dlMm+r178TVqAgRMgCYOqzpUu2dNgIAJ0ARiNYdw96p3gACZJkATiYkbTw3lA0jOm+Tsm+bq76csj8CAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAow3/4aomXc7nmHjz9mPf+bNVe0EbgIEyDsBZlzBZ1q5bU/vnJgAAUyApqVqK7d3gM6FCRDABGgFr7Zye9/kHAggU90gbhjwCAwIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAtztdz9A+8UBd9k2BN66s/984fcvYf7zs/LbvY5/1XOb4Nh7BAaKPwJbwWtwrJ1TTxQmQIAYE6B3gI65qXaOc5nwWJsAAROgFbwgx945rPbEEC6AEC0iFoYyPAIDAggggAACCCCAAAIIIIAAaQLY+/r0x477zwAmQAABBBBAAAEEEEAAAQQQQAABBM7n73gPW1KcfJyDq9gc1QQIYAK0QuNcYAIEMAHezztA58RUiwkQoNoEaIV2bqBsAGG2hWC2hSHx7yZ7BAbKEkBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEisB8g8W1b7G/70O0/V5d4v77cAfR7HkSJKx6BAUyAo0d2iPL4iAkQwAR4Nu9biMY1aQIEMAFexXsWonJtmgABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAUZ4vyO030vgP3fvqOwaxQQIcNYE6HcSMIFiAgSoMgF6n8JsE5hrFhMgwNEJ0HsUTKCYAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQYIAfBTDgdYRShr8AAAAASUVORK5CYII=", "flowers": [[18, 29], [42, 29], [66, 29], [90, 29], [114, 29], [138, 29], [186, 29], [210, 29], [234, 29], [258, 29], [282, 29], [306, 29], [18, 53], [42, 53], [66, 53], [90, 53], [114, 53], [138, 53], [162, 53], [186, 53], [210, 53], [234, 53], [258, 53], [282, 53], [18, 77], [42, 77], [66, 77], [90, 77], [114, 77], [138, 77], [162, 77], [186, 77], [210, 77], [234, 77], [258, 77], [282, 77], [306, 77], [18, 101], [42, 101], [66, 101], [90, 101], [114, 101], [138, 101], [162, 101], [186, 101], [210, 101], [234, 101], [258, 101], [282, 101], [306, 101], [18, 125], [42, 125], [66, 125], [90, 125], [114, 125], [138, 125], [186, 125], [210, 125], [234, 125], [258, 125], [282, 125], [306, 125], [18, 149], [42, 149], [66, 149], [90, 149], [114, 149], [138, 149], [186, 149], [210, 149], [234, 149], [258, 149], [282, 149], [306, 149]], "bell": [306, 55], "entry": [4, 96], "exit": [316, 80], "horace": [16, 96], "guards": [[12, 28], [228, 96]]}, {"name": "Level 3", "wrapY": false, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADv0lEQVR42u3bQVICMRRFUbB6Qex/Fb0jHEWBEkta0p2fd85Mh4EkN7/0dAIIdbYE0Nm6Xi3CgC6X84dVAFItlgD2Kw6LMFaRK0BAAQL7FwjHFrgCBBQgcHyRsG9xOwCBrIvm5mcHIF1vWBiZGSAQSwHS76kBChBAAZLCTBAFCKAASWUmiAIEUIB1mWmBAgRQgKnMtEABAijAVGaCoAABFGAqM0FQgADDWtfr3djq5ufl6xdA3Q3OpleaAgRiLa+clkDd2kEBAjwpwMZMAeqyf/9cxQoQUIBbTk+gbv2gAIERnuxP/k7v2AKElA2IAgRIogChMTNTgAAKEFKZCSpAAAUIqcwEFSCAAqQfM6cxC83nMn0hK0BAAeJGVcw+h7QyVoCAAsQNG1/I1j2ujBUgoABx48YWsXWOLWMFCChAt4fKg7S9rQABBahwgLQ9rQABBdiNGaBCZg4T7mUFCChAhQOk7WEFCChABmR+6gWBAgRQgKoHUIAACnAuZn5qGAUIoABVDqAAARQgfDMz9bJQgAAKEGWDMlaAAAoQZaOMUYAAChBlo4xRgACLm0WZoAxT96gCBBSgsnGz4mWSRgECClDZuFnxMknbswoQCC9AZeNmxcskkAIEwgsQZahMUIAAChBlo4xRgAAKEGWjjFGAAApQ2aCMUYAAChCUoZeFAgRQgCgblLECBFCAKBtljAIEUIAoG2WMAgRQgKAO2eF1oQABBQjMVzgoQAAFCMMxAzy0kBUgoACB+QoHBQigAOnEHAsFCKAASWWehQIEUICkMhNEAQIoQFKZCaIAARRgXWZaoAABFGAqMy1QgAAKMJWZIChAAAWYykwQFCBA3QI004K67F8FCLCtABszLajL/lWAANsKsDFTgLrsXwUIsK0AGzMFqMv+VYAA2woQRmCmZe06FbICBBQgVLixLYI1e2cVK0BAAULFGxxr9Z8aVoCAAoQZbnSs0SsVrAABBciYNxTQjwIEFCADMK8BBQigAFOZCYICBFCAqcwEQQEC1C1AMy2VBwoQIK0A1Q6gAAFSC7AxE1TFoAAB0gpQ/QAKECC1AM0CmZ3v+NCvRAUIKMCZTnVIKRgUIECBAjQPIY3v/NAFrQABBVj5FIfUguEdB+Djh+RDAxQgUzCHUm/8yAwQUIAoGhSzAgRQgCgchYwCBFCAKB5FjAIEcAACOAABHIAADkAAByCAAxDAAQgwzgG4rte7PwZ9/BlgQr//J4hDkGS+/57AAFkF6H9ESeb7rwABsgrQzINkvv8KEACAyX0CT40Rr+SgU6YAAAAASUVORK5CYII=", "flowers": [[242, 13], [266, 13], [290, 13], [194, 21], [218, 21], [98, 29], [122, 29], [146, 29], [170, 29], [26, 37], [50, 37], [74, 37], [10, 53], [194, 53], [218, 53], [242, 53], [26, 61], [50, 61], [74, 61], [266, 61], [290, 61], [98, 69], [122, 69], [146, 69], [170, 77], [194, 77], [218, 77], [242, 85], [266, 85], [290, 85], [242, 109], [266, 109], [290, 109], [170, 117], [194, 117], [218, 117], [98, 125], [122, 125], [146, 125], [26, 133], [50, 133], [74, 133], [218, 141], [242, 141], [266, 141], [290, 141], [10, 149], [122, 149], [146, 149], [170, 149], [194, 149], [26, 165], [50, 165], [74, 165], [98, 165], [218, 165], [242, 165], [266, 165], [290, 165]], "bell": [306, 39], "entry": [4, 168], "exit": [316, 16], "horace": [16, 168], "guards": [[16, 40], [248, 140]]}, {"name": "Level 4", "wrapY": false, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADG0lEQVR42u3dQW6rMBiFUVN5Qex/Fd4RHaEmDiAUURt+nzPLJKocvS83PAlSAgAAAAAAAAAAAAB4mCmllFIpi6MAhjLP049TAEaV6yI6EiC0l1+8FiBgAe4VEiCEjV+4FiBgAZ4tJsCjHPyizZuhuzp86x+wvm/9+u7vDwIS8t+vn8DAsAQQEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEECA+wSwlOXtpoH1awALEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABLpAdQQDf3rx2nieH5/wsQAALkEc7u0g87sD5YQECFiDR7C0U16ycHxYggABGN8+T1eL8EECAD64BRuZ/K50fFiCABTgK162cHxYggAU4CtesnB8WIIAFOArXrJwfAggE+AJq+IXkJzAwLAEEBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAE6ckNUoK+9Z7E0uDGqBQhYgACnXL3M6vdr+HQ+CxCwAAEO1cvsqiW4vm+Hp/NZgIAFCLAp8HOTc8gPyIOuAT+BAQQQQAABBBAQQEcACCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggg8GSlLG+3w69fP1gO8wFtcWNUwAIEuMsCDPRcUcACBLAADwV8rihgAQJYgJssM8ACBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQRGdnxH6P9+upo7RV/j28/J+Ts/CxDAAmz3zea5vX0XtfN3fliAgAXY7pvNNZM29j5H5+/8sAAB/haga34xrZ+r83d+WIAAnwuQmCwX54cFCGABjsL/Vjo/LEAAC3AUrlk5PyxAAAtwFK5ZOT8sQAABBBBAAAEEEEAAAQQE0BEAAggggAACCCCAAAIIIIAAAggggAACCPAQbogKxFbf8PbltQUI+AkMIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAA4ZWypFKW3dcAHfqTu/9hAH4CA7TVZwHWt6gGsAABoi5A1/wACxAAgG5+AZFFwTs8ZNbpAAAAAElFTkSuQmCC", "flowers": [[146, 29], [162, 29], [178, 29], [130, 37], [194, 37], [114, 45], [210, 45], [98, 61], [226, 61], [154, 69], [170, 69], [90, 77], [138, 77], [186, 77], [234, 77], [90, 93], [130, 93], [194, 93], [234, 93], [90, 109], [130, 109], [194, 109], [234, 109], [90, 125], [138, 125], [186, 125], [234, 125], [154, 133], [170, 133], [98, 141], [226, 141], [114, 157], [210, 157], [130, 165], [194, 165], [146, 173], [162, 173], [178, 173]], "bell": [306, 23], "entry": [4, 24], "exit": [316, 168], "horace": [16, 24], "guards": [[160, 40], [160, 148], [110, 96]]}];
 
       const DIRS = {
         up:    { x: 0, y: -1, name: 'up' },
@@ -703,8 +703,8 @@
 
       function updateHUD() {
         passesVal.textContent = Math.max(passes, 0);
-        hiVal.textContent = hiScore;
-        scoreVal.textContent = score;
+        hiVal.textContent = String(hiScore).padStart(5, '0');
+        scoreVal.textContent = String(score).padStart(5, '0');
         levelVal.textContent = `LEVEL ${levelNum}`;
         flowersLeftVal.textContent = `${remainingFlowers()} left`;
 
@@ -1069,7 +1069,7 @@
             flowerCombo++;
             addScore(10);
             sfx.flower(flowerCombo);
-            spawnBurst(f.x, f.y, '#54b430', 5);
+            spawnBurst(f.x, f.y, '#00a800', 5);
           }
         }
 
@@ -1090,8 +1090,8 @@
             const pts = 100;
             addScore(pts);
             sfx.fruit();
-            addPopup(fr.x, fr.y - 6, `+${pts}`, '#b02834');
-            spawnBurst(fr.x, fr.y, '#b02834', 8);
+            addPopup(fr.x, fr.y - 6, `+${pts}`, '#d80000');
+            spawnBurst(fr.x, fr.y, '#d80000', 8);
             fruits.splice(i, 1);
           } else if (fr.life <= 0) {
             fruits.splice(i, 1);
@@ -1105,8 +1105,8 @@
           guardEatStreak = 0;
           addScore(100);
           sfx.bell();
-          addPopup(bell.x, bell.y - 6, 'RING! +100', '#b400a0');
-          spawnBurst(bell.x, bell.y, '#d946ef', 10);
+          addPopup(bell.x, bell.y - 6, 'RING! +100', '#d80000');
+          spawnBurst(bell.x, bell.y, '#d80000', 10);
         }
 
         // Bonus once all flowers in the park are eaten
@@ -1114,7 +1114,7 @@
           allFlowersBonusGiven = true;
           addScore(100);
           sfx.clear();
-          addPopup(curLevel.exit[0] - 34, curLevel.exit[1] - 10, 'ALL FLOWERS! +100', '#2b7518');
+          addPopup(curLevel.exit[0] - 34, curLevel.exit[1] - 10, 'ALL FLOWERS! +100', '#007000');
         }
 
         // Authentic rule: Horace can exit the park at ANY time through the Exit arrow
@@ -1122,7 +1122,7 @@
           sfx.clear();
           state = 'clear';
           stateTimer = 1.1;
-          addPopup(W / 2, H / 2, `LEVEL ${levelNum} COMPLETE!`, '#2b7518');
+          addPopup(W / 2, H / 2, `LEVEL ${levelNum} COMPLETE!`, '#000000');
           updateHUD();
           return;
         }
@@ -1139,8 +1139,8 @@
               addScore(pts);
               g.state = 'gone'; // Thrown out of the park for this section (authentic rule)
               sfx.chompGuard();
-              addPopup(g.x, g.y - 6, '+100', '#0000c0');
-              spawnBurst(g.x, g.y, '#784418', 10);
+              addPopup(g.x, g.y - 6, '+100', '#0000d8');
+              spawnBurst(g.x, g.y, '#d800d8', 10);
               if (fruits.length < 3) {
                 const type = Math.random() < 0.5 ? 'cherry' : 'strawberry';
                 fruits.push({ x: g.x, y: g.y, type, life: 14 });
@@ -1148,7 +1148,7 @@
             } else if (horace.invuln <= 0) {
               passes -= 1;
               sfx.caught();
-              spawnBurst(horace.x, horace.y, '#b400a0', 12);
+              spawnBurst(horace.x, horace.y, '#0000d8', 12);
               if (passes <= 0) {
                 state = 'gameover';
                 updateHUD();
@@ -1157,7 +1157,7 @@
                   'GAME OVER',
                   `Horace reached Level ${levelNum}. Ready for another run?`,
                   'PLAY AGAIN',
-                  `SCORE ${score}  •  HIGH ${hiScore}`
+                  `SCORE ${String(score).padStart(5, '0')}  •  BEST ${String(hiScore).padStart(5, '0')}`
                 );
               } else {
                 state = 'respawn';
@@ -1193,7 +1193,7 @@
 
       // Official C64 flower sprite (7x7 native pixel art)
       const flowerSprite = new Image();
-      flowerSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAKElEQVR42mNgIBYEbDH4j8xnxCbIwMDAsMHnAiOGLmSFxOnEpQgnAACf1RDPFn5YMwAAAABJRU5ErkJggg==';
+      flowerSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAJklEQVR42mNgIBqsYPiPzGXEJsjAwMDAEAGVQ1GApJBInbgU4QIAQjcKn8wMtl8AAAAASUVORK5CYII=';
 
       function drawFlower(x, y) {
         const drawSize = 7;
@@ -1211,9 +1211,9 @@
 
       // Official C64 cherry (9x16) and strawberry (12x13) bonus sprites
       const cherrySprite = new Image();
-      cherrySprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAAXElEQVR42mNgoASEbDH4H7LF4D/RCpiwKUBnM2EzaY3PBUa81uDj4xbEZR1RXscpuUHD5P8GDZP/6Gy4dcgC6BqxugmbBqIczsTAwMAQcOMM1sCDiTOhC+DiEwQAL1YuISGN8psAAAAASUVORK5CYII=';
+      cherrySprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAAV0lEQVR42qWQwQ3AMAgDr0zTkTpiRso25FGlipBJkOoXWAYb4BcaTsPLApOCUJvc9HDtbXZ9TmZ2pdMzdPDOK1jrz24l4qDMpAZKwQ3gRj9v8haJrD9iAO8CHnWiQleTAAAAAElFTkSuQmCC';
       const strawberrySprite = new Image();
-      strawberrySprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAANCAYAAACdKY9CAAAAe0lEQVR42p2QMQ6AIBAE93iNdhb6CxIpfCaFJv5CCjr5jVYkyyHReO3OzsEBf2bZh+srK7rgbZSWzNso0gr01iySt+fpjQIAazcW0HweAICtnwqZS0GMhjLIMGeGIQ61oCroUAuKgktBntZzMTOGP9Qys7A6q74Yw7/mBpVAPyrEcsWiAAAAAElFTkSuQmCC';
+      strawberrySprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAANCAYAAACdKY9CAAAAdElEQVR42p2QyxWAIAwEJ1RgGZRAKZZoKZRgGXagF/AtAb85ZiebTeBXLexvUesG5tIbmc2YXQnd1mJkj/HcRgNYaaEtZwCmlJrZCBY8VEGFVQsKqegNbiP5eHXgjBTleHVW98oEPWgUzRt2b/Xx4uj1X+oAaowqWjWmxOwAAAAASUVORK5CYII=';
 
       function drawFruit(fr) {
         if (fr.life < 3 && Math.floor(animTime * 10) % 2 === 0) return;
@@ -1237,7 +1237,7 @@
 
       // Official 4-frame C64 swinging alarm bell sprite sheet (18x12 per frame)
       const bellSprite = new Image();
-      bellSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAMCAYAAADBJPs9AAAAmUlEQVR42u1W2w3AIAgE43gO4Wgdovu1X02M6QPvNMG2/CIcj0MQ+QWXVZbt677inTJJ1tpBkqxvavpTPgEBKEFaulnbstgtxUCxlaWghVFnPlqZiPpg4w8MXWcYNzbGgAAkycoCo6OCFukqD7pAI0bD+i9Y9KPZFD1Tv3zTc7V3X4tHcMjGQmytrKwxEFs3R5nHQ9EtK2eSHTN7eiasLyZBAAAAAElFTkSuQmCC';
+      bellSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAMCAYAAADBJPs9AAAAlElEQVR42u1WWw7AIAgrxsNw/9PsNtvXEmOyTVtNcBu/COVRBOAXXjZg/7qvfKd0wGoHDtibmv6UT2IASpCebta2KnZPMVhsUynopI9eJrI+1PiTQtcVxk2NMTEADpgKzI4KW6SrPOQCzRiN1n+hRT+bTTky9cs3I1f78LV4BsdsLMa2lZU1BmMb5iiLeCiGZeVKcgCcr1mWuKzNDwAAAABJRU5ErkJggg==';
       const BELL_SEQ = [0, 1, 2, 3, 2, 1];
 
       function drawBell(b) {
@@ -1260,7 +1260,7 @@
 
       // Official 8-frame C64 Horace sprite sheet (right x2, down x2, left x2, up x2; 18x18 per frame)
       const horaceSprite = new Image();
-      horaceSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAAASCAYAAAC0PldrAAACOElEQVR42u1ZUbLDIAjUTG/X3qE9WnKH5Hy+L2coI7Cgpp3X+NdEF3aDAjala1yjY2TpxZ7Woi18pFe2wC0MFMfC+haMkThn84pi5QgxyzkPhkUSxbKEGoEzQpv/pk+OkpIAL5zfwrlpk+7l+fb7yNvb8yNvaU9rqWCSMxSnYmg4iA8absQHDafyov6iaxEchIukz6fHIn14rzhoEHrycGuthFefUy4ajoWP7EyuSQsvssMtzaKnhqRPD87SS47vCnSXIIEVDdqe0bLJOUU2Rc/mkk5mdH2dK22YCFYdt4io1od9pFduRXdrXX0mBd6Rt+aRz99FAqSVkpG1PN14AmFPa2mtkXA0XTTf0fSOplHJTub5lX74e3mqxlsFGYrDn317sWlhSXx47RLVRcPxlByoPhZexVED6Ix7ILRNlU61EQFEsUe3u63i96wrhQgvr84LB28Z8tY51JlojRQReITvo20i9lqY1oaeqavH1g2tYdDIRG80eTeApAxNJOsdxbJ2NvoxkICNcPKcUCN49ei8IBO5AZSgVt17urV7eXa1nEiwo52IpoX3FJDme7qiUbyiOne38ZowR97euixJME14iqGR631H7cy427K4Un24bmfwiuoMOSflY8+ffVohGc3f9KLwyJv63xztbnrtabp4mwutk436M+OEdtnZ01r2tJY6ZqSPEfgUQ8Lhc0bz4Tws7FG6ItxncOS2XMfjqAhHO4sIDtIyz+QRSTkRf2by+qSta/zY+ANq5a8cSq23LwAAAABJRU5ErkJggg==';
+      horaceSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAAASCAYAAAC0PldrAAACLElEQVR42u1Zy7HCMAzEGQqgDEpI/6eUQBl0wDtkGMdGn9VaBOYR3wjxSruWZAlOp2Mda2AV/avbw956LT68h4HieFjfgpGJszcvDqtwxDznIhgeSRTLEyoDJ0Ob/6VP4Ulpjh04v4Rztl5ZlnvzeZ4vzfP18+1RnZKd2eI8MWwc3wcLl/HBxll5tf6ie30cjIusz6fXpB18XBwsCCP3sLRXw6vPt1x0HB/fz8xeE9lOPMN9zdiqIeszgjONk+uzAssSJLDYoB1Zss2WE5cUI8klV2Z0//NdLWEYrOc6M6L6B3stUnRL++ozOfDm+SKW/P47JkDkK9nf2183sUC4PaQ9Oo6ui+U7er2j16hmp7zer/Xgl+XuiCo1ZBjO67NvbzZtLJ1P37uwuug4sZYD08fHW3HMANrndyB0TJWrWk4AbbGzx12p+d3rJwWGV0zn6RVcMhTtc7bOcD0SJ3CG79k2EXsSppfQ79QVt3XGexg0MpEM6bG0EVXygcnW3p6X2ehhIAHLcIpUqAxevM4T9mJvACNod/f4tLZijIycfrDjk4ilRbQKyO9HpqIsXqzOgWxZo702eZmZFvlLxOonEBykH7EzudWACSCLd6QaZPHidQ46FyHnlc+RzG0x/KDeHvq4PVuX6HBhTbKsP/kVWrNTvIOpI1y2c+uhjuFXDB2nfSefT88Dq2DjfiDc88+qtxUcE/NEH+mL+NK7Bw9m9OaS5328PmnrWD+1/gCvc/HChQfP1QAAAABJRU5ErkJggg==';
       const HORACE_DIR_FRAME = { right: 0, down: 2, left: 4, up: 6 };
 
       function drawHorace(h) {
@@ -1276,7 +1276,7 @@
             h.x - drawSize / 2, h.y - drawSize / 2, drawSize, drawSize
           );
         } else {
-          ctx.fillStyle = '#b400a0';
+          ctx.fillStyle = '#0000d8';
           ctx.beginPath();
           ctx.arc(h.x, h.y, 5.5, 0, Math.PI * 2);
           ctx.fill();
@@ -1285,9 +1285,9 @@
 
       // Official 8-frame C64 gardener/attendant sprite sheets (right x2, down x2, left x2, up x2; 18x18 per frame)
       const guardSprite = new Image();
-      guardSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAAASCAYAAAC0PldrAAABuUlEQVR42u2Z0XHDIAyGZR9DOPs4O7kTuDu5+zhbuC/ljiqAJSRAvaK7PJgTn6UfIUgCMGyYwCY8sK3LlZvw+fWaKOBWHCpPi2NNp976zFyINR+KrxbHmo8FfebRhIdJrKiAOBXbgtPS/nPuMXMaAlDPew6nROBtXS4ciwbHYtFs63LtxwkAAB/Px63/fpwAz0dUn/046QyAXxxHmvATJH6mFo6Ug/3vxrUZPr5w0VK5UC6gUg72k+qTe/8dw1lvzWECufHcLqL6UneipCPW4JRuKg2GiwmNJ/lnX6n+OZUY5uDg3oKNtFbsGyYVG6fusHBeOCc1nmv1uUJMxeQ3GNYSdwFqbrlCKDUOY64RgCaHwqS8SzK3V+6cY7m0k0s57i6B/Tiju5crVGp3Ud6P35Uab8GrrUWNgq5pb980OPeA2LGjxSm5T1nhhLnnNGrFqanPjAeli67FsWjUWHOLrsmxYLO2eLUWzB+l+EOJjxN77zxrzaulD7ktcpNMcUp+SwqPRckO1eDEfsOpqRdHH2mBlHCKz9Ve/37jS2vLhfoL+rQu5IkDKmm1WpwYyxqnt0bW9Bk27Na+AZvAIdizhO34AAAAAElFTkSuQmCC';
+      guardSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAAASCAYAAAC0PldrAAABrElEQVR42u2Z263DIAyGnSgDZIyOkP2fMgJjsEH7ZAlZYGxsLkcHS30IhQ/7BxvSAmzbZrCDNgQIX27ABz6HBDyKI+V5cVbTabY+pxayWh9JXy/Oan1W0OfcRXibxZo2kGbHjuCMtP8ce/UO1BoUPRc9ONsX/v4SIHzjGwEA4H7uKiO+Ee7nzvqE30kYOB9yLskAHESfpRdFK4f2r7V7M9C/dNFKsUg2gpVD+1n14eavMa7VS3MaANfOZZG0rzQTNVpIk8zCaU0qD8ZVKlE5OO5UfC4FRjnUOfocnjInl2W5dmmGpePSMaV2rtRzG7HkEyYY1ZJWAWls3EZoNQ3j7OGAJ0fClMxlGTsrds2x3FrJrZyrFkB8YzZ7tUKVsksyP52r1D6C11uLHht6yFsYllbNPaD0duDBablPrcJJY+c0GsXpqc9JG62L7sVZ0aS+covuyVnBTm/xei0YHqX0I/FP4/vsOHuN66WPuCxqgyxxWn5LSo9FS4Z6cHK/4fTUS6OPdYO0cJrP1Vn/ftNL68iF+gv6jN7IhwbUUmq9ODnWapzZGq2mz7ZtVfsBo8HWlijDvM4AAAAASUVORK5CYII=';
       const guardPanikSprite = new Image();
-      guardPanikSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAASCAYAAAAzI3woAAAA2klEQVR42s1VURJCIQjc57xD2H3sVvZVt6r71C3sixliUMBnU34pwrrogsA/jlpyqyU3aev5jnAs31E8ACQAuD1em5f4t32SN0Oaj8hrex6CKqHRQb2r155aI09rLSmJkSI6kAdoiWg+lp44xk4bkrXn+qUPj+N7mp9LZN73tipwBofmu/dK+ZyvNU14MKRNLXtv+fdiVuF0m2O0ma7EMcv7SMeO4KSo6Gaa3SEcXim15EaDZxj5HqI4Zne+3p8f9sv5BK9wZzCSpX4KjpKZxdiiTTBS0isxfjbeO0kN1HjXlJ0AAAAASUVORK5CYII=';
+      guardPanikSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAASCAYAAAAzI3woAAAA10lEQVR42s1UwQ3EIAxzow7QMTpC9391BMZgg94rEooCcThOV14BEmPAMfDGUVCegvLYtV7uCCfKHdUDgADAiXNjif86R9gbajwi7+0xBF1Co4N6T+99tUde596lLIZkdGAP8C7i5UR6ajF23bCsmee3OW1du+flUSJj/zvqwBkcjXf2Sdu4nXuaYDDsmtv2bPv3albhdM0xa6YrccL2/saxMziSFd2M2WVwxP6n7ZR6V9S7IvKfVTihOyuIjuM6wAp3BkMi9WtxlswsxpY1wUxLr8T42/gArzf5FX7btAcAAAAASUVORK5CYII=';
       const GUARD_DIR_FRAME = { right: 0, down: 2, left: 4, up: 6 };
 
       function drawGuard(g) {
@@ -1315,7 +1315,7 @@
             g.x - drawSize / 2, g.y - drawSize / 2, drawSize, drawSize
           );
         } else {
-          ctx.fillStyle = '#784418';
+          ctx.fillStyle = '#d800d8';
           ctx.beginPath();
           ctx.ellipse(g.x, g.y, 5.2, 6.2, 0, 0, Math.PI * 2);
           ctx.fill();
@@ -1323,7 +1323,7 @@
       }
 
       function render() {
-        ctx.fillStyle = '#f8f8f8';
+        ctx.fillStyle = '#c8c8c8';
         ctx.fillRect(0, 0, W, H);
 
         const img = wallImages[levelIdx];
@@ -1331,8 +1331,8 @@
           ctx.drawImage(img, 0, 0, W, H);
         }
 
-        drawArrowPair(curLevel.entry[0], curLevel.entry[1], '#bc4000');
-        const exitCol = allFlowersBonusGiven ? (Math.floor(animTime * 8) % 2 === 0 ? '#16a34a' : '#54b430') : '#bc4000';
+        drawArrowPair(curLevel.entry[0], curLevel.entry[1], '#000000');
+        const exitCol = allFlowersBonusGiven ? (Math.floor(animTime * 8) % 2 === 0 ? '#00a800' : '#00d000') : '#000000';
         drawArrowPair(curLevel.exit[0], curLevel.exit[1], exitCol);
 
         for (let i = 0; i < flowers.length; i++) {
@@ -1360,7 +1360,7 @@
         for (let i = 0; i < popups.length; i++) {
           const pp = popups[i];
           ctx.globalAlpha = Math.max(0, pp.life / pp.maxLife);
-          ctx.fillStyle = '#f8f8f8';
+          ctx.fillStyle = '#c8c8c8';
           ctx.fillText(pp.text, pp.x + 0.8, pp.y + 0.8);
           ctx.fillStyle = pp.color;
           ctx.fillText(pp.text, pp.x, pp.y);
