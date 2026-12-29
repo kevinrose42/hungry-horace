@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="A mobile-friendly HTML5 clone of Hungry Horace with touch D-pad, swipe controls, 4 park mazes, alarm bell panic mode, and synthesized chiptune SFX." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Hungry Horace" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%230ea5e9' stroke='%230369a1' stroke-width='2'/%3E%3Ccircle cx='11.5' cy='13' r='3.5' fill='%23fff'/%3E%3Ccircle cx='20.5' cy='13' r='3.5' fill='%23fff'/%3E%3Ccircle cx='11.5' cy='13' r='1.7' fill='%230f172a'/%3E%3Ccircle cx='20.5' cy='13' r='1.7' fill='%230f172a'/%3E%3Cellipse cx='16' cy='21' rx='5' ry='3' fill='%230f172a'/%3E%3C/svg%3E" />
+  <title>Hungry Horace</title>
+  <style>
+    :root {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #0284c7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1220;
+        --card: #111a2e;
+        --border: #24324d;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #38bdf8;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overscroll-behavior: none;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hud {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-foreground);
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--foreground);
+    }
+
+    .stat-val.muted { color: var(--muted-foreground); font-weight: 700; }
+    .stat-val.primary { color: var(--primary); }
+
+    .divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.1s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.93); }
+    .icon-btn:hover { opacity: 0.85; }
+
+    .hidden { display: none !important; }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .lives-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lives-row > span {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #38bdf8;
+      border: 1px solid rgba(15, 23, 42, 0.35);
+      position: relative;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .panic-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fbbf24;
+      color: #020617;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .panic-badge.bg-rose-400 { background: #fb7185; }
+    .panic-badge.bg-amber-400 { background: #fbbf24; }
+
+    .flowers-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .flower-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #f43f5e;
+      border: 1.5px solid #fde047;
+      display: inline-block;
+    }
+
+    .stage-wrap {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    #gameCanvas {
+      touch-action: none;
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 6px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 10px;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .overlay-badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 800;
+      color: #fcd34d;
+    }
+
+    .overlay-title {
+      margin: 0;
+      font-size: clamp(28px, 7vw, 36px);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #7dd3fc;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .overlay-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      max-width: 290px;
+    }
+
+    .highlight {
+      color: #fcd34d;
+      font-weight: 800;
+    }
+
+    .overlay-stats {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .start-btn {
+      margin-top: 4px;
+      padding: 11px 30px;
+      border-radius: 999px;
+      border: none;
+      background: #38bdf8;
+      color: #020617;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+      animation: pulseSoft 1.8s ease-in-out infinite;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .start-btn:hover { background: #7dd3fc; }
+    .start-btn:active { transform: scale(0.95); }
+
+    .control-hint {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: rgba(203, 213, 225, 0.9);
+    }
+
+    .dpad-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0 8px;
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 8px;
+      width: 216px;
+      height: 202px;
+    }
+
+    .dpad-btn {
+      touch-action: none;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.06s ease;
+    }
+
+    .dpad-btn:active,
+    .dpad-btn.active {
+      transform: translateY(2px) scale(0.95);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+      filter: brightness(1.1);
+    }
+
+    .dpad-center {
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      opacity: 0.7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dpad-center-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.75);
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="hud">
+      <div class="hud-stats">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span id="scoreVal" class="stat-val">0</span>
+        </div>
+        <div class="divider"></div>
+        <div class="stat">
+          <span class="stat-label">Best</span>
+          <span id="hiVal" class="stat-val muted">0</span>
+        </div>
+        <div class="divider"></div>
+        <div class="stat">
+          <span class="stat-label">Park</span>
+          <span id="parkVal" class="stat-val primary">1</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="Toggle sound">
+          <svg id="soundOnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundOffIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game">
+          <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <svg id="playIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="status-strip">
+      <div class="lives-row" id="livesRow" aria-label="Lives remaining"></div>
+      <div id="panicBadge" class="panic-badge hidden">BELL! 7s</div>
+      <div class="flowers-left">
+        <span class="flower-dot"></span>
+        <span id="flowersLeftVal">0 left</span>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="gameCanvas" width="450" height="390"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div id="overlayBadge" class="overlay-badge">Retro Park Arcade</div>
+        <h1 id="overlayTitle" class="overlay-title">HUNGRY HORACE</h1>
+        <p id="overlayDesc" class="overlay-desc">
+          Gobble every park flower, dodge the guards, and grab the golden <span class="highlight">Alarm Bell</span> to chomp them back!
+        </p>
+        <div id="overlayStats" class="overlay-stats hidden"></div>
+        <button id="startBtn" class="start-btn" type="button">PLAY</button>
+        <p id="controlHint" class="control-hint">Swipe on maze, use D-pad, or arrow keys</p>
+      </div>
+    </div>
+
+    <div class="dpad-wrap" aria-label="Touch direction pad">
+      <div class="dpad-grid">
+        <div></div>
+        <button data-dir="up" class="dpad-btn" type="button" aria-label="Move up">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5l8 11H4z"/></svg>
+        </button>
+        <div></div>
+
+        <button data-dir="left" class="dpad-btn" type="button" aria-label="Move left">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12l11-8v16z"/></svg>
+        </button>
+        <div class="dpad-center"><div class="dpad-center-dot"></div></div>
+        <button data-dir="right" class="dpad-btn" type="button" aria-label="Move right">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M19 12L8 4v16z"/></svg>
+        </button>
+
+        <div></div>
+        <button data-dir="down" class="dpad-btn" type="button" aria-label="Move down">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 19L4 8h16z"/></svg>
+        </button>
+        <div></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      // --- Constants ---
+      const COLS = 15;
+      const ROWS = 13;
+      const TILE = 30; // Logical base tile size (450 x 390)
+      const STORAGE_HI = 'hungry_horace_hi_v1';
+
+      const DIRS = {
+        up:    { x: 0, y: -1, name: 'up' },
+        down:  { x: 0, y: 1,  name: 'down' },
+        left:  { x: -1, y: 0, name: 'left' },
+        right: { x: 1, y: 0,  name: 'right' },
+      };
+
+      const OPPOSITE = { up: 'down', down: 'up', left: 'right', right: 'left' };
+
+      // Map legend:
+      // '#' = hedge wall
+      // '.' = path with flower
+      // ' ' = empty path
+      // 'B' = alarm bell
+      // 'H' = Horace spawn
+      // 'G' = Guard spawn (inside/near guardhouse)
+      // 'F' = Bonus picnic fruit spawn spot
+      const PARKS = [
+        {
+          name: 'Sunny Meadow',
+          theme: { path: '#e8e0b5', pathAlt: '#dfd6a6', hedge: '#1e7a36', hedgeTop: '#33a34e', hedgeShadow: '#124d22', gate: '#f59e0b' },
+          guards: 2,
+          guardSpeed: 3.15,
+          horaceSpeed: 4.35,
+          map: [
+            '###############',
+            '#B.....#.....B#',
+            '#.##.#.#.#.##.#',
+            '#..#.#...#.#..#',
+            '##.#.#####.#.##',
+            '#......G......#',
+            ' ..### F ###.. ',
+            '#..#..GGG..#..#',
+            '#.##.#####.##.#',
+            '#......H......#',
+            '#.##.###.###.##',
+            '#.............#',
+            '###############',
+          ],
+        },
+        {
+          name: 'Rose Garden',
+          theme: { path: '#ecdcc0', pathAlt: '#e1cfaf', hedge: '#166534', hedgeTop: '#22c55e', hedgeShadow: '#0d3f21', gate: '#fbbf24' },
+          guards: 3,
+          guardSpeed: 3.4,
+          horaceSpeed: 4.45,
+          map: [
+            '###############',
+            '#B...#...#...B#',
+            '#.##...#...##.#',
+            '#....#...#....#',
+            '####.#####.####',
+            '#..#..G.G..#..#',
+            ' ...###F###... ',
+            '#.##...G...##.#',
+            '#....#####....#',
+            '##.#...H...#.##',
+            '#..#.#####.#..#',
+            '#.............#',
+            '###############',
+          ],
+        },
+        {
+          name: 'Hedge Labyrinth',
+          theme: { path: '#e4dec3', pathAlt: '#d7d0b0', hedge: '#0f5e42', hedgeTop: '#1f9168', hedgeShadow: '#093827', gate: '#facc15' },
+          guards: 3,
+          guardSpeed: 3.65,
+          horaceSpeed: 4.55,
+          map: [
+            '###############',
+            '#B.#.......#.B#',
+            '#..#.#####.#..#',
+            '##.#...#...#.##',
+            '#....#.G.#....#',
+            '#.##.##F##.##.#',
+            ' ..#..G.G..#.. ',
+            '#..#.#####.#..#',
+            '#.##...H...##.#',
+            '#....#.#.#....#',
+            '#.##.#.#.#.##.#',
+            '#.............#',
+            '###############',
+          ],
+        },
+        {
+          name: 'Twilight Park',
+          theme: { path: '#cbd5e1', pathAlt: '#bcc8d8', hedge: '#134e4a', hedgeTop: '#0d9488', hedgeShadow: '#092b29', gate: '#fbbf24' },
+          guards: 4,
+          guardSpeed: 3.8,
+          horaceSpeed: 4.6,
+          map: [
+            '###############',
+            '#B....#.#....B#',
+            '#.##..#.#..##.#',
+            '#..#...G...#..#',
+            '##.#.#####.#.##',
+            '#..#..G.G..#..#',
+            ' ....##F##.... ',
+            '#.##...G...##.#',
+            '#..#.##.##.#..#',
+            '#..#...H...#..#',
+            '##.###.#.###.##',
+            '#.............#',
+            '###############',
+          ],
+        },
+      ];
+
+      // --- DOM ---
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const scoreVal = document.getElementById('scoreVal');
+      const hiVal = document.getElementById('hiVal');
+      const parkVal = document.getElementById('parkVal');
+      const flowersLeftVal = document.getElementById('flowersLeftVal');
+      const livesRow = document.getElementById('livesRow');
+      const panicBadge = document.getElementById('panicBadge');
+      const overlay = document.getElementById('overlay');
+      const overlayBadge = document.getElementById('overlayBadge');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlayDesc = document.getElementById('overlayDesc');
+      const overlayStats = document.getElementById('overlayStats');
+      const startBtn = document.getElementById('startBtn');
+      const controlHint = document.getElementById('controlHint');
+      const muteBtn = document.getElementById('muteBtn');
+      const soundOnIcon = document.getElementById('soundOnIcon');
+      const soundOffIcon = document.getElementById('soundOffIcon');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const playIcon = document.getElementById('playIcon');
+      const dpadButtons = Array.from(document.querySelectorAll('.dpad-btn'));
+
+      // --- Sound Engine (Web Audio API) ---
+      let audioCtx = null;
+      let muted = false;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playTone(freq, endFreq, duration, type = 'square', gainVal = 0.06, delay = 0) {
+        if (muted || !audioCtx) return;
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null && endFreq !== freq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(gainVal, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      const sfx = {
+        flower(combo) {
+          const base = 420 + (combo % 6) * 45;
+          playTone(base, base * 1.45, 0.065, 'square', 0.045);
+        },
+        bell() {
+          for (let i = 0; i < 4; i++) {
+            playTone(880 + i * 70, 660, 0.09, 'triangle', 0.09, i * 0.075);
+            playTone(1320, 990, 0.06, 'sine', 0.05, i * 0.075 + 0.02);
+          }
+        },
+        chompGuard() {
+          playTone(260, 620, 0.08, 'sawtooth', 0.07, 0);
+          playTone(520, 940, 0.12, 'square', 0.065, 0.06);
+        },
+        fruit() {
+          [523, 659, 784, 1047].forEach((f, i) => playTone(f, f * 1.05, 0.09, 'triangle', 0.07, i * 0.055));
+        },
+        caught() {
+          playTone(460, 220, 0.18, 'sawtooth', 0.075, 0);
+          playTone(300, 120, 0.28, 'sawtooth', 0.075, 0.16);
+          playTone(170, 75, 0.35, 'square', 0.06, 0.35);
+        },
+        clear() {
+          [523, 659, 784, 659, 1047].forEach((f, i) =>
+            playTone(f, f, i === 4 ? 0.32 : 0.11, 'square', 0.06, i * 0.11)
+          );
+        },
+      };
+
+      // --- Game State ---
+      let hiScore = Number(localStorage.getItem(STORAGE_HI) || 0);
+      let state = 'menu'; // 'menu' | 'playing' | 'paused' | 'respawn' | 'clear' | 'gameover'
+      let score = 0;
+      let lives = 3;
+      let parkNum = 1;
+      let currentPark = PARKS[0];
+      let grid = [];
+      let flowers = [];
+      let bells = [];
+      let totalFlowers = 0;
+      let flowerCombo = 0;
+      let horace = null;
+      let guards = [];
+      let guardHome = { x: 7, y: 6 };
+      let fruitSpot = { x: 7, y: 6 };
+      let activeFruit = null;
+      let fruitTimer = 11;
+      let panicTimer = 0;
+      let guardEatStreak = 0;
+      let stateTimer = 0;
+      let animTime = 0;
+      let particles = [];
+      let popups = [];
+      let flowerColorGrid = [];
+
+      // --- Hi-DPI Canvas Sizing ---
+      function setupCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = COLS * TILE * dpr;
+        canvas.height = ROWS * TILE * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // --- Park / Level Loading ---
+      function loadPark(num, keepLives = true) {
+        parkNum = num;
+        const idx = (num - 1) % PARKS.length;
+        const loopBoost = Math.floor((num - 1) / PARKS.length) * 0.25;
+        currentPark = {
+          ...PARKS[idx],
+          guardSpeed: PARKS[idx].guardSpeed + loopBoost,
+          horaceSpeed: PARKS[idx].horaceSpeed + loopBoost * 0.6,
+        };
+
+        grid = [];
+        flowers = [];
+        bells = [];
+        flowerColorGrid = [];
+        const guardSpawns = [];
+        let hSpawn = { x: 7, y: 9 };
+
+        for (let y = 0; y < ROWS; y++) {
+          const rowStr = currentPark.map[y];
+          const row = [];
+          const colRow = [];
+          for (let x = 0; x < COLS; x++) {
+            const ch = rowStr[x] || ' ';
+            if (ch === '#') {
+              row.push(1);
+            } else {
+              row.push(0);
+              if (ch === '.') {
+                flowers.push({ x, y, eaten: false });
+              } else if (ch === 'B') {
+                bells.push({ x, y, taken: false });
+              } else if (ch === 'H') {
+                hSpawn = { x, y };
+              } else if (ch === 'G') {
+                guardSpawns.push({ x, y });
+              } else if (ch === 'F') {
+                fruitSpot = { x, y };
+              }
+            }
+            colRow.push((x * 7 + y * 13) % 3);
+          }
+          grid.push(row);
+          flowerColorGrid.push(colRow);
+        }
+
+        totalFlowers = flowers.length;
+        guardHome = guardSpawns[0] || { x: 7, y: 6 };
+        activeFruit = null;
+        fruitTimer = 9;
+        panicTimer = 0;
+        guardEatStreak = 0;
+        particles = [];
+        popups = [];
+        flowerCombo = 0;
+
+        horace = {
+          spawnX: hSpawn.x,
+          spawnY: hSpawn.y,
+          x: hSpawn.x,
+          y: hSpawn.y,
+          dir: 'left',
+          nextDir: 'left',
+          moving: true,
+          invuln: 1.0,
+        };
+
+        const guardPalette = [
+          { coat: '#1e293b', badge: '#fbbf24', cap: '#0f172a' },
+          { coat: '#312e81', badge: '#fcd34d', cap: '#1e1b4b' },
+          { coat: '#3f3f46', badge: '#f59e0b', cap: '#18181b' },
+          { coat: '#4c1d24', badge: '#fde047', cap: '#2b0f13' },
+        ];
+
+        guards = [];
+        for (let i = 0; i < currentPark.guards; i++) {
+          const sp = guardSpawns[i % guardSpawns.length] || { x: 7, y: 5 };
+          guards.push({
+            id: i,
+            spawnX: sp.x,
+            spawnY: sp.y,
+            x: sp.x,
+            y: sp.y,
+            dir: i % 2 === 0 ? 'left' : 'right',
+            state: 'normal', // 'normal' | 'eaten'
+            palette: guardPalette[i % guardPalette.length],
+            respawnTimer: 0,
+            lastTurnKey: '',
+          });
+        }
+
+        if (!keepLives) {
+          lives = 3;
+          score = 0;
+        }
+        updateHUD();
+      }
+
+      function resetPositions() {
+        horace.x = horace.spawnX;
+        horace.y = horace.spawnY;
+        horace.dir = 'left';
+        horace.nextDir = 'left';
+        horace.invuln = 1.4;
+        panicTimer = 0;
+        guardEatStreak = 0;
+        guards.forEach((g, i) => {
+          g.x = g.spawnX;
+          g.y = g.spawnY;
+          g.dir = i % 2 === 0 ? 'left' : 'right';
+          g.state = 'normal';
+          g.respawnTimer = 0;
+          g.lastTurnKey = '';
+        });
+      }
+
+      function isWall(tx, ty) {
+        if (ty < 0 || ty >= ROWS) return true;
+        // Wrap-around side tunnel
+        if (tx < 0 || tx >= COLS) return false;
+        return grid[ty][tx] === 1;
+      }
+
+      function canMove(tx, ty, dirName) {
+        const d = DIRS[dirName];
+        return !isWall(tx + d.x, ty + d.y);
+      }
+
+      function addPopup(x, y, text, color = '#fef08a') {
+        popups.push({ x, y, text, color, life: 0.9, maxLife: 0.9 });
+      }
+
+      function spawnBurst(x, y, color, count = 7) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const spd = 1.2 + Math.random() * 2.2;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 0.35 + Math.random() * 0.2,
+            maxLife: 0.55,
+            size: 2.5 + Math.random() * 2.5,
+            color,
+          });
+        }
+      }
+
+      function addScore(pts) {
+        score += pts;
+        if (score > hiScore) {
+          hiScore = score;
+          localStorage.setItem(STORAGE_HI, String(hiScore));
+        }
+      }
+
+      function remainingFlowers() {
+        let count = 0;
+        for (let i = 0; i < flowers.length; i++) {
+          if (!flowers[i].eaten) count++;
+        }
+        return count;
+      }
+
+      // --- UI Updates ---
+      function renderLives() {
+        livesRow.innerHTML = '';
+        for (let i = 0; i < Math.max(lives, 0); i++) {
+          const el = document.createElement('span');
+          el.className = 'inline-block w-4 h-4 rounded-full bg-sky-400 border border-slate-900/40 relative shadow-sm';
+          el.innerHTML = '<span style="position:absolute;top:4px;left:3px;width:3px;height:3px;border-radius:999px;background:#fff;"></span><span style="position:absolute;top:4px;right:3px;width:3px;height:3px;border-radius:999px;background:#fff;"></span>';
+          livesRow.appendChild(el);
+        }
+      }
+
+      function updateHUD() {
+        scoreVal.textContent = score;
+        hiVal.textContent = hiScore;
+        parkVal.textContent = parkNum;
+        const left = remainingFlowers();
+        flowersLeftVal.textContent = `${left} left`;
+        renderLives();
+
+        if (panicTimer > 0) {
+          panicBadge.classList.remove('hidden');
+          panicBadge.textContent = `BELL! ${Math.ceil(panicTimer)}s`;
+          panicBadge.classList.toggle('bg-rose-400', panicTimer < 2.2 && Math.floor(panicTimer * 6) % 2 === 0);
+          panicBadge.classList.toggle('bg-amber-400', !(panicTimer < 2.2 && Math.floor(panicTimer * 6) % 2 === 0));
+        } else {
+          panicBadge.classList.add('hidden');
+        }
+      }
+
+      function showOverlay(badge, title, desc, btnText, statsText = '') {
+        overlayBadge.textContent = badge;
+        overlayTitle.textContent = title;
+        overlayDesc.innerHTML = desc;
+        startBtn.textContent = btnText;
+        if (statsText) {
+          overlayStats.textContent = statsText;
+          overlayStats.classList.remove('hidden');
+        } else {
+          overlayStats.classList.add('hidden');
+        }
+        overlay.classList.remove('hidden');
+      }
+
+      function hideOverlay() {
+        overlay.classList.add('hidden');
+      }
+
+      function syncPauseIcons() {
+        const paused = state === 'paused';
+        pauseIcon.classList.toggle('hidden', paused);
+        playIcon.classList.toggle('hidden', !paused);
+      }
+
+      // --- Controls ---
+      function requestDirection(dirName) {
+        if (!DIRS[dirName]) return;
+        ensureAudio();
+        if (horace) {
+          horace.nextDir = dirName;
+          // Immediate reversal feels ultra snappy on mobile
+          if (dirName === OPPOSITE[horace.dir] && canMove(Math.round(horace.x), Math.round(horace.y), dirName)) {
+            horace.dir = dirName;
+          }
+        }
+        if (navigator.vibrate) {
+          try { navigator.vibrate(8); } catch {}
+        }
+      }
+
+      dpadButtons.forEach((btn) => {
+        const dir = btn.dataset.dir;
+        const onPress = (e) => {
+          e.preventDefault();
+          btn.classList.add('active');
+          requestDirection(dir);
+        };
+        const onRelease = () => btn.classList.remove('active');
+        btn.addEventListener('pointerdown', onPress);
+        btn.addEventListener('pointerup', onRelease);
+        btn.addEventListener('pointerleave', onRelease);
+        btn.addEventListener('pointercancel', onRelease);
+      });
+
+      // Swipe controls directly on canvas
+      let touchStart = null;
+      canvas.addEventListener('pointerdown', (e) => {
+        ensureAudio();
+        touchStart = { x: e.clientX, y: e.clientY };
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!touchStart || state !== 'playing') return;
+        const dx = e.clientX - touchStart.x;
+        const dy = e.clientY - touchStart.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist >= 20) {
+          if (Math.abs(dx) > Math.abs(dy)) {
+            requestDirection(dx > 0 ? 'right' : 'left');
+          } else {
+            requestDirection(dy > 0 ? 'down' : 'up');
+          }
+          touchStart = { x: e.clientX, y: e.clientY };
+        }
+      });
+      canvas.addEventListener('pointerup', () => { touchStart = null; });
+      canvas.addEventListener('pointercancel', () => { touchStart = null; });
+
+      // Keyboard controls
+      window.addEventListener('keydown', (e) => {
+        const k = e.key.toLowerCase();
+        if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) {
+          e.preventDefault();
+        }
+        if (k === 'arrowup' || k === 'w') requestDirection('up');
+        else if (k === 'arrowdown' || k === 's') requestDirection('down');
+        else if (k === 'arrowleft' || k === 'a') requestDirection('left');
+        else if (k === 'arrowright' || k === 'd') requestDirection('right');
+        else if (k === 'p') togglePause();
+        else if (k === ' ' || k === 'enter') {
+          if (state === 'menu' || state === 'gameover' || state === 'paused') {
+            startBtn.click();
+          }
+        }
+      });
+
+      function togglePause() {
+        if (state === 'playing') {
+          state = 'paused';
+          syncPauseIcons();
+          showOverlay('Paused', 'TAKE A BREATHER', 'Tap resume whenever you are ready to keep munching flowers.', 'RESUME');
+        } else if (state === 'paused') {
+          state = 'playing';
+          syncPauseIcons();
+          hideOverlay();
+        }
+      }
+
+      pauseBtn.addEventListener('click', () => {
+        ensureAudio();
+        togglePause();
+      });
+
+      muteBtn.addEventListener('click', () => {
+        ensureAudio();
+        muted = !muted;
+        soundOnIcon.classList.toggle('hidden', muted);
+        soundOffIcon.classList.toggle('hidden', !muted);
+      });
+
+      startBtn.addEventListener('click', () => {
+        ensureAudio();
+        if (state === 'paused') {
+          togglePause();
+          return;
+        }
+        if (state === 'menu' || state === 'gameover') {
+          loadPark(1, false);
+          state = 'playing';
+          syncPauseIcons();
+          hideOverlay();
+        }
+      });
+
+      // --- Movement Helpers ---
+      function moveEntity(ent, speed, dt) {
+        const step = speed * dt;
+        const cx = Math.round(ent.x);
+        const cy = Math.round(ent.y);
+        const nearCenter = Math.abs(ent.x - cx) <= Math.max(0.14, step + 0.02) &&
+                           Math.abs(ent.y - cy) <= Math.max(0.14, step + 0.02);
+
+        if (nearCenter && ent.nextDir && ent.nextDir !== ent.dir && canMove(cx, cy, ent.nextDir)) {
+          ent.x = cx;
+          ent.y = cy;
+          ent.dir = ent.nextDir;
+        }
+
+        const d = DIRS[ent.dir];
+        const nx = ent.x + d.x * step;
+        const ny = ent.y + d.y * step;
+
+        // Check wall ahead before crossing past tile center
+        const targetTileX = d.x > 0 ? Math.floor(nx + 0.49) : d.x < 0 ? Math.ceil(nx - 0.49) : cx;
+        const targetTileY = d.y > 0 ? Math.floor(ny + 0.49) : d.y < 0 ? Math.ceil(ny - 0.49) : cy;
+
+        if (isWall(targetTileX, targetTileY)) {
+          ent.x = cx;
+          ent.y = cy;
+          ent.moving = false;
+        } else {
+          ent.x = nx;
+          ent.y = ny;
+          ent.moving = true;
+          // Align perpendicular axis gently to center
+          if (d.x !== 0) ent.y += (cy - ent.y) * Math.min(1, dt * 16);
+          if (d.y !== 0) ent.x += (cx - ent.x) * Math.min(1, dt * 16);
+        }
+
+        // Side tunnel wrap
+        if (ent.x < -0.5) ent.x = COLS - 0.5;
+        if (ent.x > COLS - 0.5) ent.x = -0.5;
+      }
+
+      function updateGuardAI(g, dt) {
+        if (g.state === 'eaten') {
+          g.respawnTimer -= dt;
+          // Drift back toward guardhouse
+          const dx = guardHome.x - g.x;
+          const dy = guardHome.y - g.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0.15) {
+            const sp = 5.5 * dt;
+            g.x += (dx / dist) * Math.min(sp, dist);
+            g.y += (dy / dist) * Math.min(sp, dist);
+          } else if (g.respawnTimer <= 0) {
+            g.x = guardHome.x;
+            g.y = guardHome.y;
+            g.state = 'normal';
+            g.lastTurnKey = '';
+          }
+          return;
+        }
+
+        const speed = panicTimer > 0
+          ? currentPark.guardSpeed * 0.62
+          : currentPark.guardSpeed;
+
+        const cx = Math.round(g.x);
+        const cy = Math.round(g.y);
+        const nearCenter = Math.abs(g.x - cx) <= 0.16 && Math.abs(g.y - cy) <= 0.16;
+        const turnKey = `${cx},${cy}`;
+
+        if (nearCenter && g.lastTurnKey !== turnKey) {
+          g.lastTurnKey = turnKey;
+          const options = Object.keys(DIRS).filter((dirName) => canMove(cx, cy, dirName));
+          let choices = options.filter((dirName) => dirName !== OPPOSITE[g.dir]);
+          if (choices.length === 0) choices = options;
+
+          if (choices.length > 0) {
+            const dxToH = horace.x - cx;
+            const dyToH = horace.y - cy;
+            const distToH = Math.hypot(dxToH, dyToH);
+
+            if (panicTimer > 0) {
+              // Flee away from Horace
+              choices.sort((a, b) => {
+                const da = Math.hypot(horace.x - (cx + DIRS[a].x), horace.y - (cy + DIRS[a].y));
+                const db = Math.hypot(horace.x - (cx + DIRS[b].x), horace.y - (cy + DIRS[b].y));
+                return db - da;
+              });
+              g.dir = Math.random() < 0.78 ? choices[0] : choices[Math.floor(Math.random() * choices.length)];
+            } else if (distToH < 5.5 + (g.id % 2) * 1.5 && Math.random() < 0.68) {
+              // Chase Horace when nearby
+              choices.sort((a, b) => {
+                const da = Math.hypot(horace.x - (cx + DIRS[a].x), horace.y - (cy + DIRS[a].y));
+                const db = Math.hypot(horace.x - (cx + DIRS[b].x), horace.y - (cy + DIRS[b].y));
+                return da - db;
+              });
+              g.dir = choices[0];
+            } else {
+              // Wander park paths
+              g.dir = choices[Math.floor(Math.random() * choices.length)];
+            }
+          }
+        } else if (!nearCenter) {
+          // Clear turnKey once we've moved away from center
+          if (Math.hypot(g.x - cx, g.y - cy) > 0.25) {
+            g.lastTurnKey = '';
+          }
+        }
+
+        const prevX = g.x;
+        const prevY = g.y;
+        moveEntity(g, speed, dt);
+
+        // If guard hit a wall, immediately allow re-choosing
+        if (Math.hypot(g.x - prevX, g.y - prevY) < 0.001) {
+          g.lastTurnKey = '';
+        }
+      }
+
+      // --- Update Loop ---
+      function update(dt) {
+        animTime += dt;
+
+        // Update particles & popups always for smooth finish
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const pp = popups[i];
+          pp.y -= 1.15 * dt;
+          pp.life -= dt;
+          if (pp.life <= 0) popups.splice(i, 1);
+        }
+
+        if (state === 'respawn') {
+          stateTimer -= dt;
+          if (stateTimer <= 0) {
+            resetPositions();
+            state = 'playing';
+            updateHUD();
+          }
+          return;
+        }
+
+        if (state === 'clear') {
+          stateTimer -= dt;
+          if (stateTimer <= 0) {
+            loadPark(parkNum + 1, true);
+            state = 'playing';
+            hideOverlay();
+            updateHUD();
+          }
+          return;
+        }
+
+        if (state !== 'playing') return;
+
+        // Panic timer
+        if (panicTimer > 0) {
+          panicTimer = Math.max(0, panicTimer - dt);
+          if (panicTimer === 0) guardEatStreak = 0;
+        }
+
+        // Bonus picnic fruit timer
+        if (!activeFruit) {
+          fruitTimer -= dt;
+          if (fruitTimer <= 0) {
+            const types = ['cherries', 'apple', 'sandwich'];
+            activeFruit = {
+              x: fruitSpot.x,
+              y: fruitSpot.y,
+              type: types[(parkNum - 1 + Math.floor(Math.random() * types.length)) % types.length],
+              life: 11,
+            };
+            fruitTimer = 18;
+          }
+        } else {
+          activeFruit.life -= dt;
+          if (activeFruit.life <= 0) activeFruit = null;
+        }
+
+        // Move Horace
+        if (horace.invuln > 0) horace.invuln = Math.max(0, horace.invuln - dt);
+        moveEntity(horace, currentPark.horaceSpeed, dt);
+
+        // Eat flowers
+        for (let i = 0; i < flowers.length; i++) {
+          const f = flowers[i];
+          if (!f.eaten && Math.hypot(horace.x - f.x, horace.y - f.y) < 0.42) {
+            f.eaten = true;
+            flowerCombo++;
+            addScore(10);
+            sfx.flower(flowerCombo);
+            const colors = ['#fb7185', '#facc15', '#f472b6'];
+            spawnBurst(f.x + 0.5, f.y + 0.5, colors[flowerColorGrid[f.y][f.x]], 5);
+          }
+        }
+
+        // Collect alarm bells
+        for (let i = 0; i < bells.length; i++) {
+          const b = bells[i];
+          if (!b.taken && Math.hypot(horace.x - b.x, horace.y - b.y) < 0.5) {
+            b.taken = true;
+            panicTimer = 7.5;
+            guardEatStreak = 0;
+            addScore(50);
+            sfx.bell();
+            addPopup(b.x + 0.5, b.y + 0.2, 'RING! +50', '#fbbf24');
+            spawnBurst(b.x + 0.5, b.y + 0.5, '#fde047', 10);
+          }
+        }
+
+        // Collect bonus fruit
+        if (activeFruit && Math.hypot(horace.x - activeFruit.x, horace.y - activeFruit.y) < 0.55) {
+          const bonus = 100 * parkNum;
+          addScore(bonus);
+          sfx.fruit();
+          addPopup(activeFruit.x + 0.5, activeFruit.y + 0.2, `+${bonus}`, '#4ade80');
+          spawnBurst(activeFruit.x + 0.5, activeFruit.y + 0.5, '#86efac', 12);
+          activeFruit = null;
+        }
+
+        // Update guards & collisions
+        for (let i = 0; i < guards.length; i++) {
+          const g = guards[i];
+          updateGuardAI(g, dt);
+
+          if (g.state === 'normal' && Math.hypot(horace.x - g.x, horace.y - g.y) < 0.58) {
+            if (panicTimer > 0) {
+              // Chomp guard!
+              guardEatStreak++;
+              const pts = 200 * guardEatStreak;
+              addScore(pts);
+              g.state = 'eaten';
+              g.respawnTimer = 4.2;
+              sfx.chompGuard();
+              addPopup(g.x + 0.5, g.y + 0.2, `CHOMP! +${pts}`, '#38bdf8');
+              spawnBurst(g.x + 0.5, g.y + 0.5, '#38bdf8', 12);
+            } else if (horace.invuln <= 0) {
+              // Caught by guard
+              lives -= 1;
+              sfx.caught();
+              spawnBurst(horace.x + 0.5, horace.y + 0.5, '#38bdf8', 14);
+              if (lives <= 0) {
+                state = 'gameover';
+                updateHUD();
+                showOverlay(
+                  'Park Closed',
+                  'GAME OVER',
+                  `Horace munched through Park ${parkNum}. Ready for another run?`,
+                  'PLAY AGAIN',
+                  `Score: ${score}  •  Best: ${hiScore}`
+                );
+              } else {
+                state = 'respawn';
+                stateTimer = 1.05;
+                updateHUD();
+              }
+              return;
+            }
+          }
+        }
+
+        // Check park clear
+        if (remainingFlowers() === 0) {
+          const clearBonus = 200 + parkNum * 50;
+          addScore(clearBonus);
+          sfx.clear();
+          state = 'clear';
+          stateTimer = 1.8;
+          addPopup(COLS / 2, ROWS / 2 - 0.5, `PARK CLEARED! +${clearBonus}`, '#4ade80');
+        }
+
+        updateHUD();
+      }
+
+      // --- Drawing Helpers ---
+      function drawHedge(x, y, theme) {
+        const px = x * TILE;
+        const py = y * TILE;
+        // Shadow base
+        ctx.fillStyle = theme.hedgeShadow;
+        ctx.fillRect(px, py, TILE, TILE);
+        // Main bush
+        ctx.fillStyle = theme.hedge;
+        ctx.fillRect(px + 1, py + 1, TILE - 2, TILE - 4);
+        // Rounded leafy top highlights
+        ctx.fillStyle = theme.hedgeTop;
+        ctx.fillRect(px + 3, py + 2, 10, 6);
+        ctx.fillRect(px + 16, py + 3, 10, 5);
+        ctx.fillRect(px + 6, py + 12, 14, 5);
+        // Tiny subtle dark tufts
+        ctx.fillStyle = theme.hedgeShadow;
+        ctx.fillRect(px + 14, py + 10, 3, 3);
+        ctx.fillRect(px + 4, py + 20, 4, 2);
+        ctx.fillRect(px + 20, py + 18, 4, 3);
+      }
+
+      function drawFlower(x, y, variant) {
+        const cx = (x + 0.5) * TILE;
+        const cy = (y + 0.5) * TILE;
+        const sway = Math.sin(animTime * 3 + x * 0.7 + y) * 1.1;
+
+        // Stem
+        ctx.strokeStyle = '#16a34a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + 5);
+        ctx.lineTo(cx + sway, cy - 1);
+        ctx.stroke();
+
+        // Petals
+        const petalColors = ['#f43f5e', '#eab308', '#ec4899'];
+        ctx.fillStyle = petalColors[variant];
+        for (let i = 0; i < 4; i++) {
+          const ang = (Math.PI / 2) * i + animTime * 0.4;
+          ctx.beginPath();
+          ctx.arc(cx + sway + Math.cos(ang) * 3.6, cy - 1 + Math.sin(ang) * 3.6, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Center
+        ctx.fillStyle = variant === 1 ? '#ffffff' : '#fef08a';
+        ctx.beginPath();
+        ctx.arc(cx + sway, cy - 1, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawBell(x, y) {
+        const cx = (x + 0.5) * TILE;
+        const cy = (y + 0.5) * TILE;
+        const swing = Math.sin(animTime * 8) * 0.22;
+
+        ctx.save();
+        ctx.translate(cx, cy - 1);
+        ctx.rotate(swing);
+
+        // Glow ring
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.28)';
+        ctx.beginPath();
+        ctx.arc(0, 1, 11 + Math.sin(animTime * 6) * 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bell dome
+        ctx.fillStyle = '#f59e0b';
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(0, -1, 6.5, Math.PI, 0);
+        ctx.lineTo(8.5, 6);
+        ctx.lineTo(-8.5, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Highlight
+        ctx.fillStyle = '#fef08a';
+        ctx.fillRect(-3.5, -3.5, 2.5, 6);
+
+        // Clapper
+        ctx.fillStyle = '#92400e';
+        ctx.beginPath();
+        ctx.arc(0, 7.5, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawFruit(f) {
+        const cx = (f.x + 0.5) * TILE;
+        const cy = (f.y + 0.5) * TILE + Math.sin(animTime * 5) * 2;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (f.type === 'cherries') {
+          ctx.strokeStyle = '#15803d';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-4, 2);
+          ctx.quadraticCurveTo(0, -9, 5, 2);
+          ctx.stroke();
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath(); ctx.arc(-4.5, 3, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(4.5, 3, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fecaca';
+          ctx.beginPath(); ctx.arc(-6, 1.5, 1.3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(3, 1.5, 1.3, 0, Math.PI * 2); ctx.fill();
+        } else if (f.type === 'apple') {
+          ctx.fillStyle = '#16a34a';
+          ctx.beginPath(); ctx.ellipse(2, -7, 4, 2, -0.4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(0, 1, 7.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fca5a5';
+          ctx.beginPath(); ctx.arc(-2.5, -1.5, 2.1, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // Picnic sandwich
+          ctx.fillStyle = '#f5deb3';
+          ctx.strokeStyle = '#92400e';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(-8, 6);
+          ctx.lineTo(8, 6);
+          ctx.lineTo(0, -7);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#22c55e';
+          ctx.fillRect(-5.5, 1.5, 11, 2.2);
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(-4, -0.5, 8, 2);
+        }
+        ctx.restore();
+      }
+
+      function drawHorace(h) {
+        if (h.invuln > 0 && Math.floor(animTime * 14) % 2 === 0 && state === 'playing') return;
+
+        const cx = (h.x + 0.5) * TILE;
+        const cy = (h.y + 0.5) * TILE;
+        const bob = h.moving ? Math.abs(Math.sin(animTime * 16)) * 2.2 : 0;
+        const legSwing = h.moving ? Math.sin(animTime * 16) * 4.2 : 0;
+
+        ctx.save();
+        ctx.translate(cx, cy - bob);
+
+        // Ground shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.beginPath();
+        ctx.ellipse(0, 11 + bob, 9.5, 3.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Legs (classic bouncy yellow/cream Horace legs!)
+        ctx.strokeStyle = '#1e3a8a';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-4, 6);
+        ctx.lineTo(-5 + legSwing, 12);
+        ctx.moveTo(4, 6);
+        ctx.lineTo(5 - legSwing, 12);
+        ctx.stroke();
+
+        // Shoes
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath(); ctx.ellipse(-5 + legSwing, 12.5, 3.6, 2.1, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(5 - legSwing, 12.5, 3.6, 2.1, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Round bright blue body
+        ctx.fillStyle = '#0ea5e9';
+        ctx.strokeStyle = '#0369a1';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(0, -1, 10.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Belly highlight
+        ctx.fillStyle = '#7dd3fc';
+        ctx.beginPath();
+        ctx.arc(-3.5, -4.5, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eyes looking toward direction
+        const d = DIRS[h.dir];
+        const ex = d.x * 2.2;
+        const ey = d.y * 1.8;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(-3.6 + ex * 0.4, -3.2 + ey * 0.4, 3.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(3.6 + ex * 0.4, -3.2 + ey * 0.4, 3.3, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(-3.6 + ex, -3.2 + ey, 1.7, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(3.6 + ex, -3.2 + ey, 1.7, 0, Math.PI * 2); ctx.fill();
+
+        // Happy chomping mouth
+        const chomp = h.moving ? (Math.sin(animTime * 18) * 0.5 + 0.5) * 3.8 : 1.5;
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.ellipse(ex * 0.6, 3.2 + ey * 0.3, 4.2, 1.4 + chomp * 0.7, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath();
+        ctx.ellipse(ex * 0.6, 4.1 + ey * 0.3, 2.3, 1.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawGuard(g) {
+        const cx = (g.x + 0.5) * TILE;
+        const cy = (g.y + 0.5) * TILE;
+        const scared = panicTimer > 0 && g.state === 'normal';
+        const flashing = scared && panicTimer < 2.2 && Math.floor(animTime * 12) % 2 === 0;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        if (g.state === 'eaten') {
+          // Floating peaked cap & eyes returning to guardhouse
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(-3.2, -1, 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(3.2, -1, 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.arc(-3.2, -1, 1.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(3.2, -1, 1.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = g.palette.cap;
+          ctx.fillRect(-7, -8, 14, 4);
+          ctx.restore();
+          return;
+        }
+
+        const walk = Math.sin(animTime * 13 + g.id) * 2.5;
+        // Shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.beginPath();
+        ctx.ellipse(0, 11, 8.5, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Legs
+        ctx.strokeStyle = scared ? '#1e40af' : '#0f172a';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-3, 5); ctx.lineTo(-4 + walk, 11.5);
+        ctx.moveTo(3, 5); ctx.lineTo(4 - walk, 11.5);
+        ctx.stroke();
+
+        // Coat / body
+        ctx.fillStyle = flashing ? '#f8fafc' : (scared ? '#2563eb' : g.palette.coat);
+        ctx.beginPath();
+        ctx.roundRect(-8, -4, 16, 12, 4);
+        ctx.fill();
+
+        // Brass badge
+        ctx.fillStyle = scared ? '#e0f2fe' : g.palette.badge;
+        ctx.beginPath(); ctx.arc(-3.5, 1.5, 1.8, 0, Math.PI * 2); ctx.fill();
+
+        // Head
+        ctx.fillStyle = scared ? '#bfdbfe' : '#fde68a';
+        ctx.beginPath();
+        ctx.arc(0, -6.5, 6.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eyes / expression
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(-2.3, -6.2, 1.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(2.3, -6.2, 1.2, 0, Math.PI * 2); ctx.fill();
+        if (scared) {
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(-3.5, -3);
+          ctx.lineTo(-1.5, -4);
+          ctx.lineTo(0, -3);
+          ctx.lineTo(1.5, -4);
+          ctx.lineTo(3.5, -3);
+          ctx.stroke();
+        } else {
+          // Stern eyebrows
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(-4, -8.3); ctx.lineTo(-1.2, -7.6);
+          ctx.moveTo(4, -8.3); ctx.lineTo(1.2, -7.6);
+          ctx.stroke();
+        }
+
+        // Guard peaked cap
+        ctx.fillStyle = flashing ? '#60a5fa' : (scared ? '#1d4ed8' : g.palette.cap);
+        ctx.beginPath();
+        ctx.roundRect(-7, -13.5, 14, 5, 2);
+        ctx.fill();
+        ctx.fillRect(-8.5, -9.8, 17, 2.2);
+        // Cap badge
+        ctx.fillStyle = g.palette.badge;
+        ctx.fillRect(-1.5, -12.3, 3, 2.4);
+
+        ctx.restore();
+      }
+
+      // --- Main Render ---
+      function render() {
+        const theme = currentPark.theme;
+
+        // 1. Park path checkerboard ground
+        for (let y = 0; y < ROWS; y++) {
+          for (let x = 0; x < COLS; x++) {
+            if (grid[y][x] === 1) {
+              drawHedge(x, y, theme);
+            } else {
+              ctx.fillStyle = (x + y) % 2 === 0 ? theme.path : theme.pathAlt;
+              ctx.fillRect(x * TILE, y * TILE, TILE, TILE);
+            }
+          }
+        }
+
+        // Side wrap tunnel indicators
+        const tunnelY = 6;
+        const gatePulse = 0.55 + Math.sin(animTime * 6) * 0.35;
+        ctx.fillStyle = theme.gate;
+        ctx.globalAlpha = gatePulse;
+        ctx.fillRect(0, tunnelY * TILE + 2, 4, TILE - 4);
+        ctx.fillRect(COLS * TILE - 4, tunnelY * TILE + 2, 4, TILE - 4);
+        ctx.globalAlpha = 1;
+
+        // 2. Flowers
+        for (let i = 0; i < flowers.length; i++) {
+          const f = flowers[i];
+          if (!f.eaten) drawFlower(f.x, f.y, flowerColorGrid[f.y][f.x]);
+        }
+
+        // 3. Alarm Bells
+        for (let i = 0; i < bells.length; i++) {
+          const b = bells[i];
+          if (!b.taken) drawBell(b.x, b.y);
+        }
+
+        // 4. Bonus fruit
+        if (activeFruit) drawFruit(activeFruit);
+
+        // 5. Entities
+        if (horace) drawHorace(horace);
+        for (let i = 0; i < guards.length; i++) drawGuard(guards[i]);
+
+        // 6. Particles
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x * TILE, p.y * TILE, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // 7. Floating score popups
+        ctx.font = 'bold 12px ui-rounded, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        for (let i = 0; i < popups.length; i++) {
+          const pp = popups[i];
+          ctx.globalAlpha = Math.max(0, pp.life / pp.maxLife);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillText(pp.text, pp.x * TILE + 1, pp.y * TILE + 1);
+          ctx.fillStyle = pp.color;
+          ctx.fillText(pp.text, pp.x * TILE, pp.y * TILE);
+        }
+        ctx.globalAlpha = 1;
+
+        // 8. Panic subtle border tint
+        if (panicTimer > 0) {
+          ctx.strokeStyle = panicTimer < 2.2 && Math.floor(animTime * 10) % 2 === 0
+            ? 'rgba(244, 63, 94, 0.85)'
+            : 'rgba(250, 204, 21, 0.85)';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(2, 2, COLS * TILE - 4, ROWS * TILE - 4);
+        }
+      }
+
+      // --- Game Loop ---
+      let lastTime = 0;
+      function loop(ts) {
+        if (!lastTime) lastTime = ts;
+        const dt = Math.min(0.05, (ts - lastTime) / 1000);
+        lastTime = ts;
+
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      // --- Boot ---
+      setupCanvas();
+      window.addEventListener('resize', setupCanvas);
+      loadPark(1, false);
+      updateHUD();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
