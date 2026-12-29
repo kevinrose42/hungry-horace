@@ -1115,8 +1115,8 @@
       // Official 8-frame C64 gardener/attendant sprite sheets (right x2, down x2, left x2, up x2; 18x18 per frame)
       const guardSprite = new Image();
       guardSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAAASCAYAAAC0PldrAAABuUlEQVR42u2Z0XHDIAyGZR9DOPs4O7kTuDu5+zhbuC/ljiqAJSRAvaK7PJgTn6UfIUgCMGyYwCY8sK3LlZvw+fWaKOBWHCpPi2NNp976zFyINR+KrxbHmo8FfebRhIdJrKiAOBXbgtPS/nPuMXMaAlDPew6nROBtXS4ciwbHYtFs63LtxwkAAB/Px63/fpwAz0dUn/046QyAXxxHmvATJH6mFo6Ug/3vxrUZPr5w0VK5UC6gUg72k+qTe/8dw1lvzWECufHcLqL6UneipCPW4JRuKg2GiwmNJ/lnX6n+OZUY5uDg3oKNtFbsGyYVG6fusHBeOCc1nmv1uUJMxeQ3GNYSdwFqbrlCKDUOY64RgCaHwqS8SzK3V+6cY7m0k0s57i6B/Tiju5crVGp3Ud6P35Uab8GrrUWNgq5pb980OPeA2LGjxSm5T1nhhLnnNGrFqanPjAeli67FsWjUWHOLrsmxYLO2eLUWzB+l+EOJjxN77zxrzaulD7ktcpNMcUp+SwqPRckO1eDEfsOpqRdHH2mBlHCKz9Ve/37jS2vLhfoL+rQu5IkDKmm1WpwYyxqnt0bW9Bk27Na+AZvAIdizhO34AAAAAElFTkSuQmCC';
-      const guardScaredSprite = new Image();
-      guardScaredSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAAASCAYAAAC0PldrAAABtklEQVR42u2Z7Y3DIAyGHZQRciOki+XGyi2WGyHdIfcLibp82NgQn4ql/giCJ/aLbWgLMGyYwCY8sG7nlVvw+/M1UcC9OFSeFseaTnfr47gQa3Moc7U41uZY0MeNJjxMYlUJxMnYHpye9smxx2zWEIB63nM4NQKv23lhXzQ4FpNm3c7r2BcAAHh8P4vzj32BB8T1OfaFzACAF85MWeCdxM/UxJFy8PzSuDbD+xduWioWygVUysHzpPrk3l9izNZbcxhAbjxXRdS51EqUdMQWnNqi0mDM0RaFFvlnn6n+ORUY5mDn3p4hzYlVWWycWmHhunBNajzX6nOJmPLJFxjWEncBamy5RKg1DsO1cECTQ2FS3iVZe1fsnGO5tpNLOXMpgGNfotXLFSpVXZT343elxnvwWmvRIqFb2ts3Dc49IHbsaHFq7lNWOGHsOY16cVrq4/CgdNO1OBaN6mtu0zU5Fsxpi9dqw/xRij8U/zi+3x1nq3Wt9CG3RW6QKU7Nb0nhsSipUA1O7Declnpx9JEmSA2n+ly9699vfGntuVH/QZ/eiTxxQDWtVosTY1nj3K2RNX2GDSvaHygJLUK+pZjjAAAAAElFTkSuQmCC';
+      const guardPanikSprite = new Image();
+      guardPanikSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAASCAYAAAAzI3woAAAA2klEQVR42s1VURJCIQjc57xD2H3sVvZVt6r71C3sixliUMBnU34pwrrogsA/jlpyqyU3aev5jnAs31E8ACQAuD1em5f4t32SN0Oaj8hrex6CKqHRQb2r155aI09rLSmJkSI6kAdoiWg+lp44xk4bkrXn+qUPj+N7mp9LZN73tipwBofmu/dK+ZyvNU14MKRNLXtv+fdiVuF0m2O0ma7EMcv7SMeO4KSo6Gaa3SEcXim15EaDZxj5HqI4Zne+3p8f9sv5BK9wZzCSpX4KjpKZxdiiTTBS0isxfjbeO0kN1HjXlJ0AAAAASUVORK5CYII=';
       const GUARD_DIR_FRAME = { right: 0, down: 2, left: 4, up: 6 };
 
       function drawGuard(g) {
@@ -1131,10 +1131,10 @@
           ctx.restore();
           return;
         }
-        const sprite = (scared && !flashing) ? guardScaredSprite : guardSprite;
-        const baseFrame = GUARD_DIR_FRAME[g.dir] ?? 2;
-        const walkFrame = Math.floor(animTime * 8 + g.id) % 2;
-        const frameIdx = baseFrame + walkFrame;
+        const usePanik = scared && !flashing;
+        const sprite = usePanik ? guardPanikSprite : guardSprite;
+        const walkFrame = Math.floor(animTime * (usePanik ? 12 : 8) + g.id) % 2;
+        const frameIdx = usePanik ? walkFrame : ((GUARD_DIR_FRAME[g.dir] ?? 2) + walkFrame);
         const drawSize = 14;
         if (sprite.complete && sprite.naturalWidth > 0) {
           ctx.drawImage(
@@ -1143,7 +1143,7 @@
             g.x - drawSize / 2, g.y - drawSize / 2, drawSize, drawSize
           );
         } else {
-          ctx.fillStyle = scared ? '#2563eb' : '#784418';
+          ctx.fillStyle = '#784418';
           ctx.beginPath();
           ctx.ellipse(g.x, g.y, 5.2, 6.2, 0, 0, Math.PI * 2);
           ctx.fill();
