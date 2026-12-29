@@ -1044,26 +1044,22 @@
         ctx.restore();
       }
 
+      // Official C64 flower sprite (7x7 native pixel art)
+      const flowerSprite = new Image();
+      flowerSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAKElEQVR42mNgIBYEbDH4j8xnxCbIwMDAsMHnAiOGLmSFxOnEpQgnAACf1RDPFn5YMwAAAABJRU5ErkJggg==';
+
       function drawFlower(x, y) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.strokeStyle = '#54b430';
-        ctx.lineWidth = 1.25;
-        ctx.lineCap = 'round';
-        for (let i = 0; i < 3; i++) {
-          const ang = (Math.PI / 3) * i;
-          const dx = Math.cos(ang) * 3.1;
-          const dy = Math.sin(ang) * 3.1;
-          ctx.beginPath();
-          ctx.moveTo(-dx, -dy);
-          ctx.lineTo(dx, dy);
-          ctx.stroke();
+        const drawSize = 7;
+        if (flowerSprite.complete && flowerSprite.naturalWidth > 0) {
+          ctx.drawImage(
+            flowerSprite,
+            Math.round(x - drawSize / 2), Math.round(y - drawSize / 2),
+            drawSize, drawSize
+          );
+        } else {
+          ctx.fillStyle = '#50b430';
+          ctx.fillRect(x - 2, y - 2, 4, 4);
         }
-        ctx.fillStyle = '#f8f8f8';
-        ctx.beginPath();
-        ctx.arc(0, 0, 0.9, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
       }
 
       // Official 4-frame C64 swinging alarm bell sprite sheet (18x12 per frame)
