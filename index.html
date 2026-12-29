@@ -817,6 +817,67 @@
       });
 
       // --- Smooth Pixel Movement with Corner-Assist ---
+      // Keep Horace and gardeners locked dead-center inside standard pathways
+      function centerInCorridor(ent, dirName, isHorace) {
+        const mask = wallMasks[levelIdx];
+        if (!mask) return;
+        const ix = Math.round(ent.x);
+        const iy = Math.round(ent.y);
+        const maxProbe = 16;
+
+        if (dirName === 'up' || dirName === 'down') {
+          let left = 0, right = 0;
+          while (left < maxProbe) {
+            const px = ix - left - 1;
+            if (px < 0 || mask[iy * W + px] === 1) break;
+            left++;
+          }
+          while (right < maxProbe) {
+            const px = ix + right + 1;
+            if (px >= W || mask[iy * W + px] === 1) break;
+            right++;
+          }
+          if (left + right <= 24) {
+            const targetX = ix + (right - left) / 2;
+            const nextX = ent.x + (targetX - ent.x) * 0.45;
+            if (Math.abs(targetX - ent.x) <= 0.6) {
+              if (canStandAt(targetX, ent.y, isHorace)) ent.x = targetX;
+            } else if (canStandAt(nextX, ent.y, isHorace)) {
+              ent.x = nextX;
+            }
+          }
+        } else {
+          let up = 0, down = 0;
+          while (up < maxProbe) {
+            let py = iy - up - 1;
+            if (py < 0) {
+              if (curLevel.wrapY) py = ((py % H) + H) % H;
+              else break;
+            }
+            if (mask[py * W + ix] === 1) break;
+            up++;
+          }
+          while (down < maxProbe) {
+            let py = iy + down + 1;
+            if (py >= H) {
+              if (curLevel.wrapY) py = ((py % H) + H) % H;
+              else break;
+            }
+            if (mask[py * W + ix] === 1) break;
+            down++;
+          }
+          if (up + down <= 24) {
+            const targetY = iy + (down - up) / 2;
+            const nextY = ent.y + (targetY - ent.y) * 0.45;
+            if (Math.abs(targetY - ent.y) <= 0.6) {
+              if (canStandAt(ent.x, targetY, isHorace)) ent.y = targetY;
+            } else if (canStandAt(ent.x, nextY, isHorace)) {
+              ent.y = nextY;
+            }
+          }
+        }
+      }
+
       function tryStep(ent, dirName, dist, isHorace) {
         const d = DIRS[dirName];
         const nx = ent.x + d.x * dist;
@@ -825,6 +886,7 @@
         if (canStandAt(nx, ny, isHorace)) {
           ent.x = nx;
           ent.y = ny;
+          centerInCorridor(ent, dirName, isHorace);
           return true;
         }
         // Corner assist: nudge perpendicular up to ±6px so turns glide smoothly
@@ -837,6 +899,7 @@
               ent.x = ent.x + (d.y !== 0 ? Math.sign(off * sign) * Math.min(dist, off) : d.x * dist * 0.5);
               ent.y = ent.y + (d.x !== 0 ? Math.sign(off * sign) * Math.min(dist, off) : d.y * dist * 0.5);
               if (curLevel.wrapY) ent.y = ((ent.y % H) + H) % H;
+              centerInCorridor(ent, dirName, isHorace);
               return true;
             }
           }
