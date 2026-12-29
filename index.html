@@ -707,11 +707,15 @@
       function updateHUD() {
         passesVal.textContent = Math.max(passes, 0);
         if (h.tunnelTimer > 0) return;
+        const passesItem = passesVal.parentElement;
         if (state === 'respawn') {
           const specCols = ['#d800d8', '#00d0d0', '#0000d8', '#d80000', '#ca8a04', '#00a800'];
-          passesVal.style.color = specCols[Math.floor(animTime * 18) % specCols.length];
+          const fc = specCols[Math.floor(animTime * 18) % specCols.length];
+          passesVal.style.color = fc;
+          if (passesItem) passesItem.querySelector('.hud-label').style.color = fc;
         } else {
           passesVal.style.color = '';
+          if (passesItem) passesItem.querySelector('.hud-label').style.color = '';
         }
         hiVal.textContent = String(hiScore).padStart(5, '0');
         scoreVal.textContent = String(score).padStart(5, '0');
@@ -1118,7 +1122,7 @@
 
         // Gardeners drop bonus cherries (+200) and strawberries (+300)
         fruitDropTimer -= dt;
-        if (fruitDropTimer <= 0 && guards.length > 0 && fruits.length < 2) {
+        if (fruitDropTimer <= 0 && guards.length > 0 && fruits.length < 3) {
           const dropper = guards[Math.floor(Math.random() * guards.length)];
           if (dropper.state === 'normal') {
             const type = Math.random() < 0.5 ? 'cherry' : 'strawberry';
@@ -1369,7 +1373,7 @@
 
       function render() {
         if (state === 'gameover_flash') {
-          ctx.fillStyle = '#0000d8';
+          ctx.fillStyle = Math.floor(animTime * 14) % 2 === 0 ? '#0000d8' : '#000000';
           ctx.fillRect(0, 0, W, H);
           return;
         }
