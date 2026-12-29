@@ -706,7 +706,6 @@
 
       function updateHUD() {
         passesVal.textContent = Math.max(passes, 0);
-        if (h.tunnelTimer > 0) return;
         const passesItem = passesVal.parentElement;
         if (state === 'respawn') {
           const specCols = ['#d800d8', '#00d0d0', '#0000d8', '#d80000', '#ca8a04', '#00a800'];
@@ -1305,6 +1304,7 @@
       const HORACE_DIR_FRAME = { right: 0, down: 2, left: 4, up: 6 };
 
       function drawHorace(h) {
+        if (h.tunnelTimer > 0) return;
         if (state === 'respawn') {
           const specCols = ['#d800d8', '#00d0d0', '#0000d8', '#d80000', '#ca8a04', '#00a800'];
           ctx.fillStyle = specCols[Math.floor(animTime * 20) % specCols.length];
