@@ -527,6 +527,11 @@
             playTone(f, f, i === 3 ? 0.3 : 0.1, 'square', 0.055, i * 0.1)
           );
         },
+        fruit() {
+          [587, 740, 880, 1175].forEach((f, i) =>
+            playTone(f, f * 1.04, 0.08, 'triangle', 0.07, i * 0.05)
+          );
+        },
       };
 
       // --- Game State ---
@@ -539,6 +544,8 @@
       let curLevel = LEVELS[0];
       let flowers = [];
       let bell = null;
+      let fruits = [];
+      let fruitDropTimer = 10;
       let horace = null;
       let guards = [];
       let flowerCombo = 0;
@@ -592,6 +599,8 @@
 
         flowers = curLevel.flowers.map(([x, y]) => ({ x, y, eaten: false }));
         bell = { x: curLevel.bell[0], y: curLevel.bell[1], taken: false };
+        fruits = [];
+        fruitDropTimer = 10;
         horace = {
           spawnX: curLevel.horace[0],
           spawnY: curLevel.horace[1],
@@ -953,6 +962,31 @@
           }
         }
 
+        // Gardeners drop bonus cherries (+200) and strawberries (+300)
+        fruitDropTimer -= dt;
+        if (fruitDropTimer <= 0 && guards.length > 0 && fruits.length < 2) {
+          const dropper = guards[Math.floor(Math.random() * guards.length)];
+          if (dropper.state === 'normal') {
+            const type = Math.random() < 0.5 ? 'cherry' : 'strawberry';
+            fruits.push({ x: dropper.x, y: dropper.y, type, life: 14 });
+          }
+          fruitDropTimer = 11 + Math.random() * 5;
+        }
+        for (let i = fruits.length - 1; i >= 0; i--) {
+          const fr = fruits[i];
+          fr.life -= dt;
+          if (Math.hypot(horace.x - fr.x, horace.y - fr.y) < 11) {
+            const pts = fr.type === 'strawberry' ? 300 : 200;
+            addScore(pts);
+            sfx.fruit();
+            addPopup(fr.x, fr.y - 6, `+${pts}`, '#b02834');
+            spawnBurst(fr.x, fr.y, '#b02834', 8);
+            fruits.splice(i, 1);
+          } else if (fr.life <= 0) {
+            fruits.splice(i, 1);
+          }
+        }
+
         // Collect alarm bell
         if (bell && !bell.taken && Math.hypot(horace.x - bell.x, horace.y - bell.y) < 11) {
           bell.taken = true;
@@ -998,6 +1032,10 @@
               sfx.chompGuard();
               addPopup(g.x, g.y - 6, `+${pts}`, '#0000c0');
               spawnBurst(g.x, g.y, '#0ea5e9', 10);
+              if (fruits.length < 3) {
+                const type = Math.random() < 0.5 ? 'cherry' : 'strawberry';
+                fruits.push({ x: g.x, y: g.y, type, life: 14 });
+              }
             } else if (horace.invuln <= 0) {
               passes -= 1;
               sfx.caught();
@@ -1059,6 +1097,32 @@
         } else {
           ctx.fillStyle = '#50b430';
           ctx.fillRect(x - 2, y - 2, 4, 4);
+        }
+      }
+
+      // Official C64 cherry (9x16) and strawberry (12x13) bonus sprites
+      const cherrySprite = new Image();
+      cherrySprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAAXElEQVR42mNgoASEbDH4H7LF4D/RCpiwKUBnM2EzaY3PBUa81uDj4xbEZR1RXscpuUHD5P8GDZP/6Gy4dcgC6BqxugmbBqIczsTAwMAQcOMM1sCDiTOhC+DiEwQAL1YuISGN8psAAAAASUVORK5CYII=';
+      const strawberrySprite = new Image();
+      strawberrySprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAANCAYAAACdKY9CAAAAe0lEQVR42p2QMQ6AIBAE93iNdhb6CxIpfCaFJv5CCjr5jVYkyyHReO3OzsEBf2bZh+srK7rgbZSWzNso0gr01iySt+fpjQIAazcW0HweAICtnwqZS0GMhjLIMGeGIQ61oCroUAuKgktBntZzMTOGP9Qys7A6q74Yw7/mBpVAPyrEcsWiAAAAAElFTkSuQmCC';
+
+      function drawFruit(fr) {
+        if (fr.life < 3 && Math.floor(animTime * 10) % 2 === 0) return;
+        const isStraw = fr.type === 'strawberry';
+        const sprite = isStraw ? strawberrySprite : cherrySprite;
+        const drawW = isStraw ? 10 : 7;
+        const drawH = isStraw ? 11 : 12;
+        if (sprite.complete && sprite.naturalWidth > 0) {
+          ctx.drawImage(
+            sprite,
+            Math.round(fr.x - drawW / 2), Math.round(fr.y - drawH / 2),
+            drawW, drawH
+          );
+        } else {
+          ctx.fillStyle = '#b02834';
+          ctx.beginPath();
+          ctx.arc(fr.x, fr.y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
 
@@ -1165,6 +1229,7 @@
           if (!flowers[i].eaten) drawFlower(flowers[i].x, flowers[i].y);
         }
 
+        for (let i = 0; i < fruits.length; i++) drawFruit(fruits[i]);
         if (bell && !bell.taken) drawBell(bell);
 
         if (horace) drawHorace(horace);
