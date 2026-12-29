@@ -1087,30 +1087,29 @@
         ctx.restore();
       }
 
+      // Official 8-frame C64 Horace sprite sheet (right x2, down x2, left x2, up x2; 18x18 per frame)
+      const horaceSprite = new Image();
+      horaceSprite.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAAASCAYAAAC0PldrAAACOElEQVR42u1ZUbLDIAjUTG/X3qE9WnKH5Hy+L2coI7Cgpp3X+NdEF3aDAjala1yjY2TpxZ7Woi18pFe2wC0MFMfC+haMkThn84pi5QgxyzkPhkUSxbKEGoEzQpv/pk+OkpIAL5zfwrlpk+7l+fb7yNvb8yNvaU9rqWCSMxSnYmg4iA8absQHDafyov6iaxEchIukz6fHIn14rzhoEHrycGuthFefUy4ajoWP7EyuSQsvssMtzaKnhqRPD87SS47vCnSXIIEVDdqe0bLJOUU2Rc/mkk5mdH2dK22YCFYdt4io1od9pFduRXdrXX0mBd6Rt+aRz99FAqSVkpG1PN14AmFPa2mtkXA0XTTf0fSOplHJTub5lX74e3mqxlsFGYrDn317sWlhSXx47RLVRcPxlByoPhZexVED6Ix7ILRNlU61EQFEsUe3u63i96wrhQgvr84LB28Z8tY51JlojRQReITvo20i9lqY1oaeqavH1g2tYdDIRG80eTeApAxNJOsdxbJ2NvoxkICNcPKcUCN49ei8IBO5AZSgVt17urV7eXa1nEiwo52IpoX3FJDme7qiUbyiOne38ZowR97euixJME14iqGR631H7cy427K4Un24bmfwiuoMOSflY8+ffVohGc3f9KLwyJv63xztbnrtabp4mwutk436M+OEdtnZ01r2tJY6ZqSPEfgUQ8Lhc0bz4Tws7FG6ItxncOS2XMfjqAhHO4sIDtIyz+QRSTkRf2by+qSta/zY+ANq5a8cSq23LwAAAABJRU5ErkJggg==';
+      const HORACE_DIR_FRAME = { right: 0, down: 2, left: 4, up: 6 };
+
       function drawHorace(h) {
         if (h.invuln > 0 && Math.floor(animTime * 14) % 2 === 0 && state === 'playing') return;
-        const walk = h.moving ? Math.sin(animTime * 16) * 2.2 : 0;
-        ctx.save();
-        ctx.translate(h.x, h.y);
-        ctx.strokeStyle = '#b400a0';
-        ctx.lineWidth = 2;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(-2.5, 2.5); ctx.lineTo(-3 + walk, 6.2);
-        ctx.moveTo(2.5, 2.5); ctx.lineTo(3 - walk, 6.2);
-        ctx.stroke();
-        ctx.fillStyle = '#b400a0';
-        ctx.beginPath();
-        ctx.arc(0, -0.5, 5.5, 0, Math.PI * 2);
-        ctx.fill();
-        const d = DIRS[h.dir];
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(-2 + d.x * 0.6, -1.6 + d.y * 0.5, 1.8, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(2 + d.x * 0.6, -1.6 + d.y * 0.5, 1.8, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(-2 + d.x * 1.1, -1.6 + d.y * 0.9, 0.85, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(2 + d.x * 1.1, -1.6 + d.y * 0.9, 0.85, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
+        const baseFrame = HORACE_DIR_FRAME[h.dir] ?? 0;
+        const walkFrame = h.moving ? (Math.floor(animTime * 10) % 2) : 0;
+        const frameIdx = baseFrame + walkFrame;
+        const drawSize = 14;
+        if (horaceSprite.complete && horaceSprite.naturalWidth > 0) {
+          ctx.drawImage(
+            horaceSprite,
+            frameIdx * 18, 0, 18, 18,
+            h.x - drawSize / 2, h.y - drawSize / 2, drawSize, drawSize
+          );
+        } else {
+          ctx.fillStyle = '#b400a0';
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       function drawGuard(g) {
