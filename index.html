@@ -1205,7 +1205,7 @@
         const baseFrame = HORACE_DIR_FRAME[h.dir] ?? 0;
         const walkFrame = h.moving ? (Math.floor(animTime * 10) % 2) : 0;
         const frameIdx = baseFrame + walkFrame;
-        const drawSize = 14;
+        const drawSize = 22;
         if (horaceSprite.complete && horaceSprite.naturalWidth > 0) {
           ctx.drawImage(
             horaceSprite,
@@ -1243,7 +1243,7 @@
         const sprite = usePanik ? guardPanikSprite : guardSprite;
         const walkFrame = Math.floor(animTime * (usePanik ? 12 : 8) + g.id) % 2;
         const frameIdx = usePanik ? walkFrame : ((GUARD_DIR_FRAME[g.dir] ?? 2) + walkFrame);
-        const drawSize = 14;
+        const drawSize = 22;
         if (sprite.complete && sprite.naturalWidth > 0) {
           ctx.drawImage(
             sprite,
