@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="description" content="A mobile-friendly HTML5 clone of the 1982 ZX Spectrum classic Hungry Horace with double-line park mazes, touch D-pad, swipe controls, alarm bell panic mode, and synthesized chiptune SFX." />
+  <meta name="description" content="A mobile-friendly HTML5 clone of Hungry Horace featuring all 4 authentic C64/Spectrum park levels, touch D-pad, swipe controls, alarm bell panic mode, and synthesized chiptune SFX." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Hungry Horace" />
   <meta name="theme-color" content="#0b1220" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='14' r='10' fill='%23c026d3' stroke='%2386198f' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23fff'/%3E%3Ccircle cx='20' cy='12' r='3' fill='%23fff'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%23000'/%3E%3Ccircle cx='20' cy='12' r='1.4' fill='%23000'/%3E%3Crect x='10' y='23' width='3' height='6' rx='1.5' fill='%23c026d3'/%3E%3Crect x='19' y='23' width='3' height='6' rx='1.5' fill='%23c026d3'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='14' r='10' fill='%23b400a0' stroke='%23701a75' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23fff'/%3E%3Ccircle cx='20' cy='12' r='3' fill='%23fff'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='%23000'/%3E%3Ccircle cx='20' cy='12' r='1.4' fill='%23000'/%3E%3Crect x='10' y='23' width='3' height='6' rx='1.5' fill='%23b400a0'/%3E%3Crect x='19' y='23' width='3' height='6' rx='1.5' fill='%23b400a0'/%3E%3C/svg%3E" />
   <title>Hungry Horace</title>
   <style>
     :root {
@@ -16,9 +16,6 @@
       --border: #cbd5e1;
       --foreground: #0f172a;
       --muted-foreground: #64748b;
-      --retro-green: #16a34a;
-      --retro-blue: #0022bb;
-      --retro-horace: #c026d3;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -28,7 +25,6 @@
         --border: #24324d;
         --foreground: #f1f5f9;
         --muted-foreground: #94a3b8;
-        --retro-green: #22c55e;
       }
     }
 
@@ -69,10 +65,9 @@
       gap: 10px;
     }
 
-    /* Classic ZX Spectrum green monospace HUD */
     .hud {
-      background: #ffffff;
-      border: 2px solid #0022bb;
+      background: #f8f8f8;
+      border: 2px solid #0000c0;
       border-radius: 12px;
       padding: 7px 12px;
       display: flex;
@@ -80,7 +75,7 @@
       justify-content: space-between;
       gap: 8px;
       font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-      color: #15803d;
+      color: #368f1e;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
@@ -101,30 +96,17 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .hud-label {
-      color: #16a34a;
-      font-size: 12px;
-    }
+    .hud-label { color: #54b430; font-size: 12px; }
+    .hud-val { color: #2b7518; font-size: 16px; font-weight: 900; }
 
-    .hud-val {
-      color: #14532d;
-      font-size: 16px;
-      font-weight: 900;
-    }
-
-    .hud-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .hud-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .icon-btn {
       width: 34px;
       height: 34px;
       border-radius: 8px;
       border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
+      background: #ffffff;
       color: #0f172a;
       display: flex;
       align-items: center;
@@ -133,7 +115,6 @@
       touch-action: manipulation;
       transition: transform 0.08s ease, background 0.1s ease;
     }
-
     .icon-btn:active { transform: scale(0.93); background: #e2e8f0; }
 
     .hidden { display: none !important; }
@@ -152,15 +133,14 @@
     .panic-badge {
       padding: 2px 9px;
       border-radius: 999px;
-      background: #e879f9;
-      color: #0f172a;
+      background: #b400a0;
+      color: #ffffff;
       font-weight: 900;
       font-size: 11px;
       letter-spacing: 0.04em;
       font-variant-numeric: tabular-nums;
     }
-
-    .panic-badge.flash { background: #fb7185; color: #fff; }
+    .panic-badge.flash { background: #ef4444; }
 
     .exit-badge {
       padding: 2px 9px;
@@ -172,23 +152,12 @@
       letter-spacing: 0.04em;
     }
 
-    .flowers-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .flower-dot {
-      color: #16a34a;
-      font-size: 15px;
-      line-height: 1;
-      font-weight: 900;
-    }
+    .flowers-left { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+    .flower-dot { color: #54b430; font-size: 15px; line-height: 1; font-weight: 900; }
 
     .stage-wrap {
       position: relative;
-      background: #ffffff;
+      background: #f8f8f8;
       border: 2px solid #cbd5e1;
       border-radius: 14px;
       padding: 6px;
@@ -201,7 +170,9 @@
       width: 100%;
       height: auto;
       border-radius: 8px;
-      background: #ffffff;
+      background: #f8f8f8;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
     }
 
     .overlay {
@@ -216,7 +187,7 @@
       text-align: center;
       padding: 18px;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(248, 248, 248, 0.93);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
     }
@@ -227,7 +198,7 @@
       text-transform: uppercase;
       letter-spacing: 0.18em;
       font-weight: 900;
-      color: #16a34a;
+      color: #54b430;
     }
 
     .overlay-title {
@@ -236,7 +207,7 @@
       line-height: 1.05;
       font-weight: 900;
       letter-spacing: -0.02em;
-      color: #0022bb;
+      color: #0000c0;
     }
 
     .overlay-desc {
@@ -247,15 +218,15 @@
       max-width: 320px;
     }
 
-    .hl-mag { color: #a21caf; font-weight: 800; }
-    .hl-grn { color: #15803d; font-weight: 800; }
-    .hl-org { color: #c2410c; font-weight: 800; }
+    .hl-mag { color: #b400a0; font-weight: 800; }
+    .hl-grn { color: #368f1e; font-weight: 800; }
+    .hl-org { color: #bc4000; font-weight: 800; }
 
     .overlay-stats {
       font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
       font-size: 14px;
       font-weight: 900;
-      color: #0022bb;
+      color: #0000c0;
       font-variant-numeric: tabular-nums;
     }
 
@@ -263,8 +234,8 @@
       margin-top: 4px;
       padding: 11px 34px;
       border-radius: 999px;
-      border: 2px solid #86198f;
-      background: #c026d3;
+      border: 2px solid #701a75;
+      background: #b400a0;
       color: #ffffff;
       font-weight: 900;
       font-size: 16px;
@@ -273,27 +244,16 @@
       touch-action: manipulation;
       position: relative;
       z-index: 2;
-      box-shadow: 0 4px 14px rgba(192, 38, 211, 0.35);
+      box-shadow: 0 4px 14px rgba(180, 0, 160, 0.35);
       animation: pulseSoft 1.8s ease-in-out infinite;
       transition: transform 0.08s ease, background 0.12s ease;
     }
-
-    .start-btn:hover { background: #a21caf; }
+    .start-btn:hover { background: #8f0080; }
     .start-btn:active { transform: scale(0.95); }
 
-    .control-hint {
-      margin: 2px 0 0;
-      font-size: 11.5px;
-      color: #475569;
-    }
+    .control-hint { margin: 2px 0 0; font-size: 11.5px; color: #475569; }
 
-    .dpad-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 0 8px;
-    }
-
+    .dpad-wrap { display: flex; align-items: center; justify-content: center; padding: 6px 0 8px; }
     .dpad-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -302,7 +262,6 @@
       width: 224px;
       height: 208px;
     }
-
     .dpad-btn {
       touch-action: none;
       border-radius: 16px;
@@ -316,14 +275,11 @@
       box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
       transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.06s ease;
     }
-
-    .dpad-btn:active,
-    .dpad-btn.active {
+    .dpad-btn:active, .dpad-btn.active {
       transform: translateY(2px) scale(0.95);
       box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
       filter: brightness(1.08);
     }
-
     .dpad-center {
       border-radius: 999px;
       background: var(--card);
@@ -333,13 +289,7 @@
       align-items: center;
       justify-content: center;
     }
-
-    .dpad-center-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 999px;
-      background: #c026d3;
-    }
+    .dpad-center-dot { width: 16px; height: 16px; border-radius: 999px; background: #b400a0; }
 
     @keyframes pulseSoft {
       0%, 100% { transform: scale(1); }
@@ -353,7 +303,7 @@
       <div class="hud-stats">
         <div class="hud-item">
           <span class="hud-label">PASSES</span>
-          <span id="passesVal" class="hud-val">3</span>
+          <span id="passesVal" class="hud-val">4</span>
         </div>
         <div class="hud-item">
           <span class="hud-label">HIGH</span>
@@ -391,7 +341,7 @@
     </header>
 
     <div class="status-strip">
-      <span id="parkVal">PARK 1</span>
+      <span id="levelVal">LEVEL 1</span>
       <div id="panicBadge" class="panic-badge hidden">BELL! 7s</div>
       <div id="exitBadge" class="exit-badge hidden">EXIT OPEN &rarr;</div>
       <div class="flowers-left">
@@ -401,13 +351,13 @@
     </div>
 
     <div class="stage-wrap">
-      <canvas id="gameCanvas" width="494" height="266"></canvas>
+      <canvas id="gameCanvas" width="640" height="368"></canvas>
 
       <div id="overlay" class="overlay">
-        <div id="overlayBadge" class="overlay-badge">1982 ZX Spectrum Classic</div>
+        <div id="overlayBadge" class="overlay-badge">Classic C64 / Spectrum</div>
         <h1 id="overlayTitle" class="overlay-title">HUNGRY HORACE</h1>
         <p id="overlayDesc" class="overlay-desc">
-          Gobble every <span class="hl-grn">green flower</span>, dodge the park attendant, grab the <span class="hl-mag">alarm bell</span> to chomp them, then escape out the <span class="hl-org">exit &rarr;</span>!
+          All 4 authentic parks! Eat every <span class="hl-grn">green flower</span>, grab the <span class="hl-mag">alarm bell</span> to chomp guards, then run out the <span class="hl-org">exit &rarr;</span>!
         </p>
         <div id="overlayStats" class="overlay-stats hidden"></div>
         <button id="startBtn" class="start-btn" type="button">PLAY</button>
@@ -442,15 +392,13 @@
 
   <script>
     (() => {
-      // --- Grid & Constants ---
-      const COLS = 13;
-      const ROWS = 7;
-      const PAD_X = 24; // Space on left/right for Entry/Exit arrows
-      const PAD_Y = 14;
-      const TILE = 34;  // Logical tile size
-      const CANVAS_W = COLS * TILE + PAD_X * 2; // 490
-      const CANVAS_H = ROWS * TILE + PAD_Y * 2; // 266
-      const STORAGE_HI = 'hungry_horace_hi_v2';
+      // --- Authentic C64 4-Level Data (320 x 184 logical playfield) ---
+      const W = 320;
+      const H = 184;
+      const RADIUS = 5;
+      const STORAGE_HI = 'hungry_horace_hi_v3';
+
+      const LEVELS = [{"name": "Level 1", "wrapY": false, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADkElEQVR42u3dQVLqQBQFULGyMJfOznCgFBgryiDpfnn3nInF4H+LdHP7dgvh7Q0AAAAAAAAAAAAA4GQuXz+uN5cCyPJxeXcRgFTLOhFdEqC3x45XAwQ0wK2EBOjh9w5XAwQ0wFcTE+Bctne0GmCZAXoepPVjjB9HEICAAAQQgAACEEAAAghAAAEIIAABBCCAAAQQgAACEEAAAghAAAEIIAABxlvG/JrON4esftfs7jfm7H7X8uQbqx4/thogoAFara2iGL+01qsBAhpg14S3QjsD1IaMpQYIUKMBpqzeGhLGr3LLXUywipNcaBk/bIEBBCCAAAQQgAACEEAAAghAAAEIIAABBCCAAAQQgIAABBCAAAIQQAAC9NTkhqjJ351a2V43BjW+vcdXAwTQANNXJI3c+NpxaYAAGmD6CqWBG187LA0QQANMX7E0buNrR6UBAghAAAEIIAABBCCAAAQQgAACEEAAAsEWl4Dj+MwuGiCABkgKn9FFAwTQAEnhzA8NEEADJIUzPzRAAAEIIAABBCCAAAQQgAACEEAAAoz1/Ubo9RtZvbEVGGVe/vgkSASf0d3nhYktMECvLTAaDRqzBgigAaLhaMhogAAaIBqPRowGCKABomEYNw1dAwTQALGiGyc7Bg0QQAPECm9c7BA0QAANECu+cbAjKBWA9wG4T4T1Y8AC0W/hbt4ArayYv9r5NmeAQPoW2KoB5m8eDRDQAHtwZoL5qw1rgAApDdCZCeYvGiBAWgNkrllnV5oTGiCABshsoxqZv5aiAQJogFRzVENz5ocGCKABUt1ejc2ZHxoggAaIhlTjeTuT1AABNEDmS2kkvsMDDRBAAySloTjzQwME0ABJaSzO/NAAATRAK3SameP7V/s0787e/jVAQAO0WmB8zbM0GiCgAfbibKa3keP73PbMq25tWwMENECrB8bXPEqjAQICEEAAAghAAAEIIAABBCCAAAQQgAACEEAAAghAAAEIIAABBCCAAAQQgDDB9fbzdvfrx3S1uASvvDhm2uNuxF7MufPn7HwnCIAG2HEF8lzMH+bRAAENkC0dzgCrPSfzhxoNWgMENEDmrECem/lD+wBcT4K9J8XR/z/QZxF6PLYFBmIJQEAAAghAAAEIIAABBCCAAAQQgAACEEAAAghAAAEIIAABBCBAIb4XFcjLt+X/fwhgCwzQykYDdEt5QAMESGmAzvwADRAAgK4+AfFkqAffwBcUAAAAAElFTkSuQmCC", "flowers": [[18, 21], [42, 21], [66, 21], [90, 21], [114, 21], [138, 21], [162, 21], [186, 21], [234, 21], [258, 21], [282, 21], [306, 21], [18, 45], [42, 45], [66, 45], [90, 45], [114, 45], [138, 45], [162, 45], [186, 45], [210, 45], [234, 45], [258, 45], [282, 45], [306, 45], [18, 69], [42, 69], [282, 69], [306, 69], [18, 93], [42, 93], [282, 93], [306, 93], [162, 101], [114, 109], [138, 109], [186, 109], [210, 109], [18, 117], [42, 117], [66, 117], [90, 117], [234, 117], [258, 117], [282, 117], [306, 117], [18, 141], [42, 141], [66, 141], [90, 141], [114, 141], [138, 141], [186, 141], [210, 141], [234, 141], [258, 141], [282, 141], [306, 141], [18, 165], [42, 165], [66, 165], [90, 165], [114, 165], [162, 165], [186, 165], [210, 165], [234, 165], [258, 165], [282, 165], [306, 165]], "bell": [138, 167], "entry": [4, 96], "exit": [316, 168], "horace": [16, 96], "guards": [[28, 168], [36, 88]]}, {"name": "Level 2", "wrapY": true, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADWUlEQVR42u3d22qjUBSA4bT4YH1038xcpFIiSMCqex2+D4YhNx3Gw7+XUnYeD/i3eXn92fsc/efT1bdDAAgggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCDA7abXXzaX5Kifr7H/vmuX49euCRDoPgFGWc0h2wRKPn9PDSZAwAS4V0iIPYG5Vjl+rZoAARNgzNUdok+gxLf/lGACBNoSQEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQABhpHl53zRz+7n7z69ruu8CIx67KRP93r32GjUBAiZAE4dVHbrdsyZAwARoArGaQ7x71TtAgEoToInExI2nhvYBpOZNcvZNc/XPpyuPwIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAAC3K/AhqiVdzvOsPFn9uNfeXNVO4GbAAHqToAVV/BMK7ft6Z0TEyCACdC01G3l9g7QuTABApgAreDdVm7vm5wDASTVDeKGAY/AgAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCDAYL/7AdovDhhl3RB47c7283U/f4rzn8/Kd/c6/l3Pbf5j7xEY6P4IbAXvwbF2Tj1RmAABYkyA3gE65qbaHOey3rE2AQImQCt4R469c9jtiSFcACFaRCwMXXgEBgQQQAABBBBAAAEEEEAAAeoEcF7ef9lx+xnABAgggAACCCCAAAIIIIAAAggggMD5/B7vUVONk49zcBWbo5oAAUyAVmicC0yAACbA8bwDdE5MtZgAAbpNgFZo5wbaBhCyLQTZFoa635vsERhoSwABAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQSIwH6AJLBusb/uQ7f93F3d/fqKB9D3eRAlrngEBjAB3j2yQ5THR0yAACbAs3nfQjSuSRMggAnwKt6zEJVr0wQIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCHCDDztC+74EPhm9o7JrFBMgwFkToO9JwASKCRCgywTofQrZJjDXLCZAgKMToPcomEAxAQIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAgggwPWeXfmWNa5UwkgAAAAASUVORK5CYII=", "flowers": [[18, 29], [42, 29], [66, 29], [90, 29], [114, 29], [138, 29], [186, 29], [210, 29], [234, 29], [258, 29], [282, 29], [306, 29], [18, 53], [42, 53], [66, 53], [90, 53], [114, 53], [138, 53], [162, 53], [186, 53], [210, 53], [234, 53], [258, 53], [282, 53], [18, 77], [42, 77], [66, 77], [90, 77], [114, 77], [138, 77], [162, 77], [186, 77], [210, 77], [234, 77], [258, 77], [282, 77], [306, 77], [18, 101], [42, 101], [66, 101], [90, 101], [114, 101], [138, 101], [162, 101], [186, 101], [210, 101], [234, 101], [258, 101], [282, 101], [306, 101], [18, 125], [42, 125], [66, 125], [90, 125], [114, 125], [138, 125], [186, 125], [210, 125], [234, 125], [258, 125], [282, 125], [306, 125], [18, 149], [42, 149], [66, 149], [90, 149], [114, 149], [138, 149], [186, 149], [210, 149], [234, 149], [258, 149], [282, 149], [306, 149]], "bell": [306, 55], "entry": [4, 96], "exit": [316, 80], "horace": [16, 96], "guards": [[12, 28], [228, 96]]}, {"name": "Level 3", "wrapY": false, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADuUlEQVR42u3bQVICMRCGUbDmYB6dm+FqnILCUkbCdOd/b6fLQJIvXXo6AYQ6WwIY7XK1BhV9nj8sApBqsQTwvuKwBrWKXAECChB4f4FwbIErQEABAscXCe8tbgcgEHbRbD87ABl6w0JlZoBALAXIwKcGKEAABUgKM0EUIIACJJWZIAoQQAH2ZaYFChBAAaYy0wIFCKAAU5kJggIEUICpzARBAQKUdbnejq22n5ftF0DfDc6eV5oCBGItz5yWQN/aQQEC/FSAKzMF6Mv+/WsVK0BAAe45PYG+9YMCBEo82R//nd7BBQgpGxAFCBBEAcI3MzMFCKAAIZWZoAIEUICQykxQAQIoQMYxc6pZaD6X2QtZAQIKEDeqYvY5pJWxAgQUIG5YhWzd08pYAQIKEDdubhFb59QyVoCAAnR7qDxI29sKEFCACgdI29MKEFCA45gBKmTmMN9eVoCAAlQ4QNoeVoCAAqQi81MvCBQggAJUPYACBFCAczHzU8MoQAAFqHIABQigAGFjZuploQABFCDKBmWsAAEUIMpGGaMAARQgykYZowABBehmUSYow9Q9qgABBahs3Kx4maRRgIACVDZuVrxM0vasAgTSC1DZuFnxMsmjAIH0AkQZKhMUIIACRNkoYxQggAJE2ShjFCCAAlQ2KGMUIIACBGXoZaEAARQgygZlrAABFCDKRhmjAAEUIMpGGaMAARQgqEPGvy4UIKAAgfkKBwUIoAChHjPAIwtZAQIKEJivcFCAAAqQUcyxUIAACpBU5lkoQAAFSCozQRQggAIklZkgChBAAfZlpgUKEEABpjLTAgUIoABTmQmCAgRQgKnMBEEBAvQtQDMt6Mv+VYAA+wpwZaYFfdm/ChBgXwGuzBSgL/tXAQLsK8CVmQL0Zf8qQIB9BQgVmGlZuzGFrAABBQgdbmxrYM1eWcUKEFCA0PEGx1r9p4YVIKAAYYYbHWv0TAUrQEABUvOGAsZRgIACpALzGlCAAAowlZkgKEAABZjKTBAUIEDfAjTTUnmgAAHSClDtAAoQILUAV2aCqhgUIEBaAaofQAECpBagWSCz8x2v/EpUgIACnOlUh5SCQQECdChA8xDS+M5XLmgFCCjAzqc4pBYMLzkA7z8kHxqgAJmCOZR64xEzQEABomhQzAoQQAGicBQyChBAAaJ4FDEKEMABCOAABHAAAjgAARyAAA5AAAcgQKED8HK9/WPQ+58B5vPLf4I4BEnm++8JDJBVgP5HlGS+/woQIKsAzTxI5vuvAAEAmNsXqvC3IIj2QToAAAAASUVORK5CYII=", "flowers": [[242, 13], [266, 13], [290, 13], [194, 21], [218, 21], [98, 29], [122, 29], [146, 29], [170, 29], [26, 37], [50, 37], [74, 37], [10, 53], [194, 53], [218, 53], [242, 53], [26, 61], [50, 61], [74, 61], [266, 61], [290, 61], [98, 69], [122, 69], [146, 69], [170, 77], [194, 77], [218, 77], [242, 85], [266, 85], [290, 85], [242, 109], [266, 109], [290, 109], [170, 117], [194, 117], [218, 117], [98, 125], [122, 125], [146, 125], [26, 133], [50, 133], [74, 133], [218, 141], [242, 141], [266, 141], [290, 141], [10, 149], [122, 149], [146, 149], [170, 149], [194, 149], [26, 165], [50, 165], [74, 165], [98, 165], [218, 165], [242, 165], [266, 165], [290, 165]], "bell": [306, 39], "entry": [4, 168], "exit": [316, 16], "horace": [16, 168], "guards": [[16, 40], [248, 140]]}, {"name": "Level 4", "wrapY": false, "w": 320, "h": 184, "wallPng": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAC4CAYAAACSJjVqAAADEklEQVR42u3d0YqjMBiG4Trkwrx078w5KCKNpiMdm+if54Fl6ckwpOzbry7o4wEAAAAAAAAAAAAAcDPD869pdhRAX8bhxyEAvUp5ER0JENv6jdcCBCzAUiEBYth+w7UAAQvwaDEB7qX8jTbth+7s8C2/wDjsv776zwcBifjv11dgoFsCCAgggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAgggwIUCOM2vNw3MXwNYgAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAII8H/JEUTw6c1rx8HZOT8LEMAC5N6OLhKPO3B+WICABUg0pYXimpXzwwIEEMDoxsFqcX4IIMCGa4Ch+d9K54cFCGAB9sJ1K+eHBQhgAfbCNSvnhwUIYAH2wjUr54cAAgE+gOp9IPkKDHRLAAEBBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAgIbcEBVorPQslu/fGNUCBCxAgGPOXmb5z6v3dD4LELAAAd7Ll9lZS3D5ufWfzmcBAhYgwL64z01OMd8gD7oGfAUGEEAAAQQQQEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEELizaX69HX7++r5SnDdojxujAhYgwFUWYJznigIWIIAF+F6854oCFiCABbjPMgMsQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEECgY3/cEfrbT1dzp+hzfPo+OX/nZwECWID1Ptk8t7ftonb+zg8LELAA632yuWZSR+l9dP7ODwsQYF2ArvnFtLyvzt/5YQECbBcgMVkuzg8LEMAC7IX/rXR+WIAAFmAvXLNyfliAABZgL1yzcn5YgAACCCCAAAIIIIAAAggIIIAAAggggAACCCCAAAIIIIAAAggggAAC3IMbogLB5Te8XV9bgICvwAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCBDfND//lF4D1O9Pav+LAfgKDFBVowWY36IawAIEiLoAXfMDLEAAAFr5BYR2gVuW7U8RAAAAAElFTkSuQmCC", "flowers": [[146, 29], [162, 29], [178, 29], [130, 37], [194, 37], [114, 45], [210, 45], [98, 61], [226, 61], [154, 69], [170, 69], [90, 77], [138, 77], [186, 77], [234, 77], [90, 93], [130, 93], [194, 93], [234, 93], [90, 109], [130, 109], [194, 109], [234, 109], [90, 125], [138, 125], [186, 125], [234, 125], [154, 133], [170, 133], [98, 141], [226, 141], [114, 157], [210, 157], [130, 165], [194, 165], [146, 173], [162, 173], [178, 173]], "bell": [306, 23], "entry": [4, 24], "exit": [316, 168], "horace": [16, 24], "guards": [[160, 40], [160, 148], [110, 96]]}];
 
       const DIRS = {
         up:    { x: 0, y: -1, name: 'up' },
@@ -460,136 +408,39 @@
       };
       const OPPOSITE = { up: 'down', down: 'up', left: 'right', right: 'left' };
 
-      // Helper to build an empty edge-wall grid (H: (ROWS+1) x COLS, V: ROWS x (COLS+1))
-      function makeGrid() {
-        const H = Array.from({ length: ROWS + 1 }, () => Array(COLS).fill(0));
-        const V = Array.from({ length: ROWS }, () => Array(COLS + 1).fill(0));
-        for (let x = 0; x < COLS; x++) {
-          H[0][x] = 1;
-          H[ROWS][x] = 1;
+      // Precompute circular collision footprint offsets for RADIUS = 5
+      const FOOTPRINT = [];
+      for (let dy = -RADIUS; dy <= RADIUS; dy++) {
+        for (let dx = -RADIUS; dx <= RADIUS; dx++) {
+          if (dx * dx + dy * dy <= RADIUS * RADIUS) {
+            FOOTPRINT.push([dx, dy]);
+          }
         }
-        for (let y = 0; y < ROWS; y++) {
-          V[y][0] = 1;
-          V[y][COLS] = 1;
-        }
-        return { H, V };
       }
 
-      // Park 1: Faithful recreation of the iconic 1982 ZX Spectrum Level 1
-      function buildPark1() {
-        const { H, V } = makeGrid();
-        // Top row vertical dividers
-        V[0][4] = 1;
-        V[0][9] = 1;
-        // Row 0/1 horizontal dividers
-        [1, 2, 3, 5, 6, 7, 9, 10, 11].forEach((x) => { H[1][x] = 1; });
-        // Left entry corridor & upper right wall
-        [1, 2, 3, 4, 5].forEach((y) => { V[y][1] = 1; });
-        [1, 2, 3].forEach((y) => { V[y][12] = 1; });
-        // Upper roof of middle chamber with central dip pocket
-        [2, 3, 4, 5, 7, 8, 9, 10].forEach((x) => { H[2][x] = 1; });
-        V[2][6] = 1;
-        V[2][7] = 1;
-        H[3][6] = 1;
-        V[2][2] = 1;
-        V[2][11] = 1;
-        // Stepped central tunnel (upper wall)
-        [2, 3].forEach((x) => { H[4][x] = 1; });
-        [4, 5].forEach((x) => { H[3][x] = 1; });
-        V[3][4] = 1;
-        [7, 8].forEach((x) => { H[3][x] = 1; });
-        V[3][9] = 1;
-        [9, 10, 11].forEach((x) => { H[4][x] = 1; });
-        // Stepped central tunnel (lower wall)
-        [2, 3, 4].forEach((x) => { H[5][x] = 1; });
-        V[4][5] = 1;
-        [5, 6, 7].forEach((x) => { H[4][x] = 1; });
-        V[4][8] = 1;
-        [8, 9, 10, 11].forEach((x) => { H[5][x] = 1; });
-        // Bottom row walls (alarm bell nook at col 6, open on its left)
-        [2, 3, 4].forEach((x) => { H[6][x] = 1; });
-        V[5][6] = 1;
-        H[6][6] = 1;
-        V[6][9] = 1;
-        [8, 9, 10, 11].forEach((x) => { H[6][x] = 1; });
+      // Preload all 4 transparent blue-wall PNGs & build exact wall bitmasks
+      const wallImages = [];
+      const wallMasks = [];
+      const maskCanvas = document.createElement('canvas');
+      maskCanvas.width = W;
+      maskCanvas.height = H;
+      const maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true });
 
-        return {
-          name: 'Park 1',
-          wallColor: '#0022bb',
-          bgColor: '#ffffff',
-          flowerColor: '#16a34a',
-          entryY: 3,
-          exitY: 6,
-          horaceSpawn: { x: 0, y: 6 },
-          guardSpawns: [{ x: 1, y: 3 }],
-          bells: [{ x: 6, y: 6 }],
-          guardSpeed: 2.35,
-          horaceSpeed: 3.7,
-          H, V,
+      LEVELS.forEach((lvl, idx) => {
+        const img = new Image();
+        img.onload = () => {
+          maskCtx.clearRect(0, 0, W, H);
+          maskCtx.drawImage(img, 0, 0);
+          const data = maskCtx.getImageData(0, 0, W, H).data;
+          const m = new Uint8Array(W * H);
+          for (let i = 0; i < W * H; i++) {
+            if (data[i * 4 + 3] > 128) m[i] = 1;
+          }
+          wallMasks[idx] = m;
         };
-      }
-
-      // Park 2: Wider loops, 2 park attendants
-      function buildPark2() {
-        const { H, V } = makeGrid();
-        [1, 2, 4, 5, 7, 8, 10, 11].forEach((x) => { H[1][x] = 1; });
-        V[0][6] = 1;
-        [1, 2, 3, 4].forEach((y) => { V[y][1] = 1; V[y][12] = 1; });
-        [2, 3, 5, 6, 7, 9, 10].forEach((x) => { H[2][x] = 1; });
-        [2, 3, 4, 8, 9, 10].forEach((x) => { H[4][x] = 1; });
-        V[2][4] = 1; V[2][9] = 1;
-        V[3][6] = 1; V[3][7] = 1;
-        [2, 3, 5, 6, 7, 9, 10].forEach((x) => { H[5][x] = 1; });
-        [1, 2, 3, 5, 6, 7, 9, 10, 11].forEach((x) => { H[6][x] = 1; });
-        V[6][4] = 1; V[6][8] = 1;
-
-        return {
-          name: 'Park 2',
-          wallColor: '#0f766e',
-          bgColor: '#ffffff',
-          flowerColor: '#15803d',
-          entryY: 3,
-          exitY: 6,
-          horaceSpawn: { x: 0, y: 6 },
-          guardSpawns: [{ x: 2, y: 2 }, { x: 10, y: 2 }],
-          bells: [{ x: 6, y: 3 }, { x: 6, y: 6 }],
-          guardSpeed: 2.55,
-          horaceSpeed: 3.8,
-          H, V,
-        };
-      }
-
-      // Park 3: Twin tunnels, 2 faster attendants
-      function buildPark3() {
-        const { H, V } = makeGrid();
-        [1, 2, 3, 5, 6, 7, 9, 10, 11].forEach((x) => { H[1][x] = 1; });
-        [1, 2, 4, 5].forEach((y) => { V[y][1] = 1; V[y][12] = 1; });
-        [2, 3, 4, 8, 9, 10].forEach((x) => { H[2][x] = 1; });
-        V[2][5] = 1; V[2][8] = 1;
-        [3, 4, 5, 6, 7, 8, 9].forEach((x) => { H[3][x] = 1; });
-        [2, 3, 4, 8, 9, 10].forEach((x) => { H[4][x] = 1; });
-        V[4][2] = 1; V[4][11] = 1;
-        [3, 4, 5, 7, 8, 9].forEach((x) => { H[5][x] = 1; });
-        [1, 2, 3, 5, 6, 7, 9, 10, 11].forEach((x) => { H[6][x] = 1; });
-        V[5][6] = 1; V[6][10] = 1;
-
-        return {
-          name: 'Park 3',
-          wallColor: '#7e22ce',
-          bgColor: '#ffffff',
-          flowerColor: '#16a34a',
-          entryY: 3,
-          exitY: 6,
-          horaceSpawn: { x: 0, y: 6 },
-          guardSpawns: [{ x: 1, y: 2 }, { x: 11, y: 2 }],
-          bells: [{ x: 6, y: 1 }, { x: 6, y: 5 }],
-          guardSpeed: 2.75,
-          horaceSpeed: 3.9,
-          H, V,
-        };
-      }
-
-      const PARK_BUILDERS = [buildPark1, buildPark2, buildPark3];
+        img.src = lvl.wallPng;
+        wallImages[idx] = img;
+      });
 
       // --- DOM ---
       const canvas = document.getElementById('gameCanvas');
@@ -597,7 +448,7 @@
       const passesVal = document.getElementById('passesVal');
       const hiVal = document.getElementById('hiVal');
       const scoreVal = document.getElementById('scoreVal');
-      const parkVal = document.getElementById('parkVal');
+      const levelVal = document.getElementById('levelVal');
       const flowersLeftVal = document.getElementById('flowersLeftVal');
       const panicBadge = document.getElementById('panicBadge');
       const exitBadge = document.getElementById('exitBadge');
@@ -655,7 +506,7 @@
       const sfx = {
         flower(combo) {
           const base = 440 + (combo % 5) * 45;
-          playTone(base, base * 1.35, 0.06, 'square', 0.04);
+          playTone(base, base * 1.35, 0.055, 'square', 0.04);
         },
         bell() {
           for (let i = 0; i < 4; i++) {
@@ -680,13 +531,14 @@
 
       // --- Game State ---
       let hiScore = Number(localStorage.getItem(STORAGE_HI) || 0);
-      let state = 'menu'; // 'menu' | 'playing' | 'paused' | 'respawn' | 'clear' | 'gameover'
+      let state = 'menu';
       let score = 0;
-      let passes = 3;
-      let parkNum = 1;
-      let currentPark = null;
+      let passes = 4;
+      let levelNum = 1;
+      let levelIdx = 0;
+      let curLevel = LEVELS[0];
       let flowers = [];
-      let bells = [];
+      let bell = null;
       let horace = null;
       let guards = [];
       let flowerCombo = 0;
@@ -700,70 +552,68 @@
 
       function setupCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = CANVAS_W * dpr;
-        canvas.height = CANVAS_H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        canvas.width = W * 2 * dpr;
+        canvas.height = H * 2 * dpr;
+        ctx.setTransform(2 * dpr, 0, 0, 2 * dpr, 0, 0);
+        ctx.imageSmoothingEnabled = false;
       }
 
-      // Edge-wall collision: mathematically impossible to clip inside a wall!
-      function hasEdgeWall(cx, cy, dirName) {
-        if (cx < 0 || cx >= COLS || cy < 0 || cy >= ROWS) return true;
-        if (dirName === 'up') return cy === 0 || currentPark.H[cy][cx] === 1;
-        if (dirName === 'down') return cy === ROWS - 1 || currentPark.H[cy + 1][cx] === 1;
-        if (dirName === 'left') return cx === 0 || currentPark.V[cy][cx] === 1;
-        if (dirName === 'right') {
-          if (exitOpen && cx === COLS - 1 && cy === currentPark.exitY) return false;
-          return cx === COLS - 1 || currentPark.V[cy][cx + 1] === 1;
+      function canStandAt(x, y, isHorace = false) {
+        const mask = wallMasks[levelIdx];
+        if (!mask) return true;
+        const ix = Math.round(x);
+        const iy = Math.round(y);
+        const allowExit = isHorace && exitOpen && Math.abs(iy - curLevel.exit[1]) <= 14;
+        for (let i = 0; i < FOOTPRINT.length; i++) {
+          const nx = ix + FOOTPRINT[i][0];
+          let ny = iy + FOOTPRINT[i][1];
+          if (ny < 0 || ny >= H) {
+            if (curLevel.wrapY) {
+              ny = ((ny % H) + H) % H;
+            } else {
+              return false;
+            }
+          }
+          if (nx < 0) return false;
+          if (nx >= W) {
+            if (allowExit) continue;
+            return false;
+          }
+          if (mask[ny * W + nx] === 1) return false;
         }
         return true;
       }
 
-      function canMove(cx, cy, dirName) {
-        return !hasEdgeWall(cx, cy, dirName);
-      }
+      function loadLevel(num, keepPasses = true) {
+        levelNum = num;
+        levelIdx = (num - 1) % LEVELS.length;
+        curLevel = LEVELS[levelIdx];
+        const loopBoost = Math.floor((num - 1) / LEVELS.length) * 10;
 
-      function loadPark(num, keepPasses = true) {
-        parkNum = num;
-        const builder = PARK_BUILDERS[(num - 1) % PARK_BUILDERS.length];
-        const loopBoost = Math.floor((num - 1) / PARK_BUILDERS.length) * 0.28;
-        currentPark = builder();
-        currentPark.guardSpeed += loopBoost;
-        currentPark.horaceSpeed += loopBoost * 0.5;
-
-        bells = currentPark.bells.map((b) => ({ x: b.x, y: b.y, taken: false }));
-        const bellSet = new Set(bells.map((b) => `${b.x},${b.y}`));
-        const hSpawnKey = `${currentPark.horaceSpawn.x},${currentPark.horaceSpawn.y}`;
-
-        flowers = [];
-        for (let y = 0; y < ROWS; y++) {
-          for (let x = 0; x < COLS; x++) {
-            const key = `${x},${y}`;
-            if (key === hSpawnKey || bellSet.has(key)) continue;
-            flowers.push({ x, y, eaten: false });
-          }
-        }
-
+        flowers = curLevel.flowers.map(([x, y]) => ({ x, y, eaten: false }));
+        bell = { x: curLevel.bell[0], y: curLevel.bell[1], taken: false };
         horace = {
-          spawnX: currentPark.horaceSpawn.x,
-          spawnY: currentPark.horaceSpawn.y,
-          x: currentPark.horaceSpawn.x,
-          y: currentPark.horaceSpawn.y,
-          dir: 'up',
-          nextDir: 'up',
+          spawnX: curLevel.horace[0],
+          spawnY: curLevel.horace[1],
+          x: curLevel.horace[0],
+          y: curLevel.horace[1],
+          dir: 'right',
+          nextDir: 'right',
           moving: true,
           invuln: 1.0,
+          speed: 74 + loopBoost * 0.6,
         };
-
-        guards = currentPark.guardSpawns.map((sp, i) => ({
+        guards = curLevel.guards.map(([x, y], i) => ({
           id: i,
-          spawnX: sp.x,
-          spawnY: sp.y,
-          x: sp.x,
-          y: sp.y,
-          dir: i % 2 === 0 ? 'down' : 'left',
+          spawnX: x,
+          spawnY: y,
+          x,
+          y,
+          dir: i % 2 === 0 ? 'right' : 'left',
           state: 'normal',
           respawnTimer: 0,
-          lastTurnKey: '',
+          turnCooldown: 0,
+          speed: 48 + Math.min(num - 1, 3) * 4 + loopBoost,
         }));
 
         exitOpen = false;
@@ -774,7 +624,7 @@
         popups = [];
 
         if (!keepPasses) {
-          passes = 3;
+          passes = 4;
           score = 0;
         }
         updateHUD();
@@ -783,27 +633,25 @@
       function resetPositions() {
         horace.x = horace.spawnX;
         horace.y = horace.spawnY;
-        horace.dir = 'up';
-        horace.nextDir = 'up';
+        horace.dir = 'right';
+        horace.nextDir = 'right';
         horace.invuln = 1.5;
         panicTimer = 0;
         guardEatStreak = 0;
         guards.forEach((g, i) => {
           g.x = g.spawnX;
           g.y = g.spawnY;
-          g.dir = i % 2 === 0 ? 'down' : 'left';
+          g.dir = i % 2 === 0 ? 'right' : 'left';
           g.state = 'normal';
           g.respawnTimer = 0;
-          g.lastTurnKey = '';
+          g.turnCooldown = 0;
         });
       }
 
       function remainingFlowers() {
-        let count = 0;
-        for (let i = 0; i < flowers.length; i++) {
-          if (!flowers[i].eaten) count++;
-        }
-        return count;
+        let c = 0;
+        for (let i = 0; i < flowers.length; i++) if (!flowers[i].eaten) c++;
+        return c;
       }
 
       function addScore(pts) {
@@ -814,29 +662,21 @@
         }
       }
 
-      function cellToPx(cx, cy) {
-        return {
-          x: PAD_X + (cx + 0.5) * TILE,
-          y: PAD_Y + (cy + 0.5) * TILE,
-        };
+      function addPopup(x, y, text, color = '#0000c0') {
+        popups.push({ x, y, text, color, life: 0.9, maxLife: 0.9 });
       }
 
-      function addPopup(cx, cy, text, color = '#0022bb') {
-        popups.push({ x: cx, y: cy, text, color, life: 0.9, maxLife: 0.9 });
-      }
-
-      function spawnBurst(cx, cy, color, count = 6) {
+      function spawnBurst(x, y, color, count = 6) {
         for (let i = 0; i < count; i++) {
           const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-          const spd = 1.1 + Math.random() * 2.1;
+          const spd = 22 + Math.random() * 38;
           particles.push({
-            x: cx,
-            y: cy,
+            x, y,
             vx: Math.cos(ang) * spd,
             vy: Math.sin(ang) * spd,
-            life: 0.32 + Math.random() * 0.2,
-            maxLife: 0.52,
-            size: 2.2 + Math.random() * 2.2,
+            life: 0.3 + Math.random() * 0.2,
+            maxLife: 0.5,
+            size: 1.6 + Math.random() * 1.4,
             color,
           });
         }
@@ -846,9 +686,8 @@
         passesVal.textContent = Math.max(passes, 0);
         hiVal.textContent = hiScore;
         scoreVal.textContent = score;
-        parkVal.textContent = `PARK ${parkNum}`;
-        const left = remainingFlowers();
-        flowersLeftVal.textContent = `${left} left`;
+        levelVal.textContent = `LEVEL ${levelNum}`;
+        flowersLeftVal.textContent = `${remainingFlowers()} left`;
 
         if (panicTimer > 0) {
           panicBadge.classList.remove('hidden');
@@ -857,7 +696,6 @@
         } else {
           panicBadge.classList.add('hidden');
         }
-
         exitBadge.classList.toggle('hidden', !exitOpen);
       }
 
@@ -875,9 +713,7 @@
         overlay.classList.remove('hidden');
       }
 
-      function hideOverlay() {
-        overlay.classList.add('hidden');
-      }
+      function hideOverlay() { overlay.classList.add('hidden'); }
 
       function syncPauseIcons() {
         const paused = state === 'paused';
@@ -891,9 +727,7 @@
         ensureAudio();
         if (horace) {
           horace.nextDir = dirName;
-          if (dirName === OPPOSITE[horace.dir]) {
-            horace.dir = dirName;
-          }
+          if (dirName === OPPOSITE[horace.dir]) horace.dir = dirName;
         }
         if (navigator.vibrate) {
           try { navigator.vibrate(8); } catch {}
@@ -902,11 +736,7 @@
 
       dpadButtons.forEach((btn) => {
         const dir = btn.dataset.dir;
-        const onPress = (e) => {
-          e.preventDefault();
-          btn.classList.add('active');
-          requestDirection(dir);
-        };
+        const onPress = (e) => { e.preventDefault(); btn.classList.add('active'); requestDirection(dir); };
         const onRelease = () => btn.classList.remove('active');
         btn.addEventListener('pointerdown', onPress);
         btn.addEventListener('pointerup', onRelease);
@@ -915,20 +745,13 @@
       });
 
       let touchStart = null;
-      canvas.addEventListener('pointerdown', (e) => {
-        ensureAudio();
-        touchStart = { x: e.clientX, y: e.clientY };
-      });
+      canvas.addEventListener('pointerdown', (e) => { ensureAudio(); touchStart = { x: e.clientX, y: e.clientY }; });
       canvas.addEventListener('pointermove', (e) => {
         if (!touchStart || state !== 'playing') return;
         const dx = e.clientX - touchStart.x;
         const dy = e.clientY - touchStart.y;
-        if (Math.hypot(dx, dy) >= 20) {
-          if (Math.abs(dx) > Math.abs(dy)) {
-            requestDirection(dx > 0 ? 'right' : 'left');
-          } else {
-            requestDirection(dy > 0 ? 'down' : 'up');
-          }
+        if (Math.hypot(dx, dy) >= 18) {
+          requestDirection(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
           touchStart = { x: e.clientX, y: e.clientY };
         }
       });
@@ -937,18 +760,14 @@
 
       window.addEventListener('keydown', (e) => {
         const k = e.key.toLowerCase();
-        if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) {
-          e.preventDefault();
-        }
+        if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
         if (k === 'arrowup' || k === 'w') requestDirection('up');
         else if (k === 'arrowdown' || k === 's') requestDirection('down');
         else if (k === 'arrowleft' || k === 'a') requestDirection('left');
         else if (k === 'arrowright' || k === 'd') requestDirection('right');
         else if (k === 'p') togglePause();
         else if (k === ' ' || k === 'enter') {
-          if (state === 'menu' || state === 'gameover' || state === 'paused') {
-            startBtn.click();
-          }
+          if (state === 'menu' || state === 'gameover' || state === 'paused') startBtn.click();
         }
       });
 
@@ -964,139 +783,121 @@
         }
       }
 
-      pauseBtn.addEventListener('click', () => {
-        ensureAudio();
-        togglePause();
-      });
-
+      pauseBtn.addEventListener('click', () => { ensureAudio(); togglePause(); });
       muteBtn.addEventListener('click', () => {
         ensureAudio();
         muted = !muted;
         soundOnIcon.classList.toggle('hidden', muted);
         soundOffIcon.classList.toggle('hidden', !muted);
       });
-
       startBtn.addEventListener('click', () => {
         ensureAudio();
-        if (state === 'paused') {
-          togglePause();
-          return;
-        }
-        loadPark(1, false);
+        if (state === 'paused') { togglePause(); return; }
+        loadLevel(1, false);
         state = 'playing';
         syncPauseIcons();
         hideOverlay();
       });
 
-      // --- Movement (strict thin-wall edge collision) ---
-      function moveEntity(ent, speed, dt, isHorace = false) {
-        const step = speed * dt;
-        const cx = Math.max(0, Math.min(COLS - 1, Math.round(ent.x)));
-        const cy = Math.max(0, Math.min(ROWS - 1, Math.round(ent.y)));
-        const nearCenter = Math.abs(ent.x - cx) <= Math.max(0.14, step + 0.02) &&
-                           Math.abs(ent.y - cy) <= Math.max(0.14, step + 0.02);
-
-        if (nearCenter && ent.nextDir && ent.nextDir !== ent.dir && canMove(cx, cy, ent.nextDir)) {
-          ent.x = cx;
-          ent.y = cy;
-          ent.dir = ent.nextDir;
-        }
-
-        const d = DIRS[ent.dir];
-        const nx = ent.x + d.x * step;
-        const ny = ent.y + d.y * step;
-
-        const blocked =
-          (d.x > 0 && nx > cx && (isHorace ? hasEdgeWall(cx, cy, 'right') : (cx === COLS - 1 || currentPark.V[cy][cx + 1] === 1))) ||
-          (d.x < 0 && nx < cx && hasEdgeWall(cx, cy, 'left')) ||
-          (d.y > 0 && ny > cy && hasEdgeWall(cx, cy, 'down')) ||
-          (d.y < 0 && ny < cy && hasEdgeWall(cx, cy, 'up'));
-
-        if (blocked) {
-          ent.x = cx;
-          ent.y = cy;
-          ent.moving = false;
-        } else {
+      // --- Smooth Pixel Movement with Corner-Assist ---
+      function tryStep(ent, dirName, dist, isHorace) {
+        const d = DIRS[dirName];
+        const nx = ent.x + d.x * dist;
+        let ny = ent.y + d.y * dist;
+        if (curLevel.wrapY) ny = ((ny % H) + H) % H;
+        if (canStandAt(nx, ny, isHorace)) {
           ent.x = nx;
           ent.y = ny;
-          ent.moving = true;
-          if (d.x !== 0) ent.y += (cy - ent.y) * Math.min(1, dt * 16);
-          if (d.y !== 0) ent.x += (cx - ent.x) * Math.min(1, dt * 16);
+          return true;
         }
-
-        // Clamp safely inside park unless Horace is running out the unlocked Exit
-        const canExit = isHorace && exitOpen && cy === currentPark.exitY;
-        if (!canExit) {
-          ent.x = Math.max(0, Math.min(COLS - 1, ent.x));
-        } else {
-          ent.x = Math.max(0, ent.x);
+        // Corner assist: nudge perpendicular up to ±6px so turns glide smoothly
+        for (let off = 1; off <= 6; off++) {
+          for (const sign of [-1, 1]) {
+            const ax = nx + (d.y !== 0 ? off * sign : 0);
+            let ay = ny + (d.x !== 0 ? off * sign : 0);
+            if (curLevel.wrapY) ay = ((ay % H) + H) % H;
+            if (canStandAt(ax, ay, isHorace)) {
+              ent.x = ent.x + (d.y !== 0 ? Math.sign(off * sign) * Math.min(dist, off) : d.x * dist * 0.5);
+              ent.y = ent.y + (d.x !== 0 ? Math.sign(off * sign) * Math.min(dist, off) : d.y * dist * 0.5);
+              if (curLevel.wrapY) ent.y = ((ent.y % H) + H) % H;
+              return true;
+            }
+          }
         }
-        ent.y = Math.max(0, Math.min(ROWS - 1, ent.y));
+        return false;
       }
 
-      function updateGuardAI(g, dt) {
+      function moveHorace(dt) {
+        const dist = horace.speed * dt;
+        if (horace.nextDir && horace.nextDir !== horace.dir) {
+          const prevX = horace.x, prevY = horace.y;
+          if (tryStep(horace, horace.nextDir, dist, true)) {
+            horace.dir = horace.nextDir;
+            horace.moving = true;
+            return;
+          }
+          horace.x = prevX; horace.y = prevY;
+        }
+        horace.moving = tryStep(horace, horace.dir, dist, true);
+      }
+
+      function updateGuard(g, dt) {
         if (g.state === 'eaten') {
           g.respawnTimer -= dt;
           const dx = g.spawnX - g.x;
           const dy = g.spawnY - g.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 0.15) {
-            const sp = 4.6 * dt;
-            g.x += (dx / dist) * Math.min(sp, dist);
-            g.y += (dy / dist) * Math.min(sp, dist);
+          const d = Math.hypot(dx, dy);
+          if (d > 2) {
+            const sp = 75 * dt;
+            g.x += (dx / d) * Math.min(sp, d);
+            g.y += (dy / d) * Math.min(sp, d);
           } else if (g.respawnTimer <= 0) {
             g.x = g.spawnX;
             g.y = g.spawnY;
             g.state = 'normal';
-            g.lastTurnKey = '';
           }
           return;
         }
 
-        const speed = panicTimer > 0 ? currentPark.guardSpeed * 0.65 : currentPark.guardSpeed;
-        const cx = Math.max(0, Math.min(COLS - 1, Math.round(g.x)));
-        const cy = Math.max(0, Math.min(ROWS - 1, Math.round(g.y)));
-        const nearCenter = Math.abs(g.x - cx) <= 0.14 && Math.abs(g.y - cy) <= 0.14;
-        const turnKey = `${cx},${cy}`;
+        const sp = panicTimer > 0 ? g.speed * 0.65 : g.speed;
+        const dist = sp * dt;
+        g.turnCooldown = Math.max(0, g.turnCooldown - dt);
 
-        if (nearCenter && g.lastTurnKey !== turnKey) {
-          g.lastTurnKey = turnKey;
-          const options = Object.keys(DIRS).filter((dn) => {
-            if (dn === 'right' && cx === COLS - 1) return false;
-            return canMove(cx, cy, dn);
-          });
-          let choices = options.filter((dn) => dn !== OPPOSITE[g.dir]);
-          if (choices.length === 0) choices = options;
+        const openDirs = Object.keys(DIRS).filter((dn) => {
+          const d = DIRS[dn];
+          let ny = g.y + d.y * 6;
+          if (curLevel.wrapY) ny = ((ny % H) + H) % H;
+          return canStandAt(g.x + d.x * 6, ny, false);
+        });
 
+        const forwardOk = openDirs.includes(g.dir);
+        if (!forwardOk || (g.turnCooldown <= 0 && openDirs.length >= 3)) {
+          let choices = openDirs.filter((dn) => dn !== OPPOSITE[g.dir]);
+          if (choices.length === 0) choices = openDirs;
           if (choices.length > 0) {
-            const distToH = Math.hypot(horace.x - cx, horace.y - cy);
             if (panicTimer > 0) {
               choices.sort((a, b) => {
-                const da = Math.hypot(horace.x - (cx + DIRS[a].x), horace.y - (cy + DIRS[a].y));
-                const db = Math.hypot(horace.x - (cx + DIRS[b].x), horace.y - (cy + DIRS[b].y));
+                const da = Math.hypot(horace.x - (g.x + DIRS[a].x * 16), horace.y - (g.y + DIRS[a].y * 16));
+                const db = Math.hypot(horace.x - (g.x + DIRS[b].x * 16), horace.y - (g.y + DIRS[b].y * 16));
                 return db - da;
               });
               g.dir = Math.random() < 0.78 ? choices[0] : choices[Math.floor(Math.random() * choices.length)];
-            } else if (distToH < 5.5 && Math.random() < 0.72) {
+            } else if (Math.random() < 0.68) {
               choices.sort((a, b) => {
-                const da = Math.hypot(horace.x - (cx + DIRS[a].x), horace.y - (cy + DIRS[a].y));
-                const db = Math.hypot(horace.x - (cx + DIRS[b].x), horace.y - (cy + DIRS[b].y));
+                const da = Math.hypot(horace.x - (g.x + DIRS[a].x * 16), horace.y - (g.y + DIRS[a].y * 16));
+                const db = Math.hypot(horace.x - (g.x + DIRS[b].x * 16), horace.y - (g.y + DIRS[b].y * 16));
                 return da - db;
               });
               g.dir = choices[0];
             } else {
               g.dir = choices[Math.floor(Math.random() * choices.length)];
             }
+            g.turnCooldown = 0.28;
           }
-        } else if (!nearCenter && Math.hypot(g.x - cx, g.y - cy) > 0.25) {
-          g.lastTurnKey = '';
         }
 
-        const prevX = g.x;
-        const prevY = g.y;
-        moveEntity(g, speed, dt, false);
-        if (Math.hypot(g.x - prevX, g.y - prevY) < 0.001) {
-          g.lastTurnKey = '';
+        if (!tryStep(g, g.dir, dist, false)) {
+          g.turnCooldown = 0;
         }
       }
 
@@ -1113,28 +914,20 @@
         }
         for (let i = popups.length - 1; i >= 0; i--) {
           const pp = popups[i];
-          pp.y -= 1.0 * dt;
+          pp.y -= 18 * dt;
           pp.life -= dt;
           if (pp.life <= 0) popups.splice(i, 1);
         }
 
         if (state === 'respawn') {
           stateTimer -= dt;
-          if (stateTimer <= 0) {
-            resetPositions();
-            state = 'playing';
-            updateHUD();
-          }
+          if (stateTimer <= 0) { resetPositions(); state = 'playing'; updateHUD(); }
           return;
         }
 
         if (state === 'clear') {
           stateTimer -= dt;
-          if (stateTimer <= 0) {
-            loadPark(parkNum + 1, true);
-            state = 'playing';
-            updateHUD();
-          }
+          if (stateTimer <= 0) { loadLevel(levelNum + 1, true); state = 'playing'; updateHUD(); }
           return;
         }
 
@@ -1146,59 +939,56 @@
         }
 
         if (horace.invuln > 0) horace.invuln = Math.max(0, horace.invuln - dt);
-        moveEntity(horace, currentPark.horaceSpeed, dt, true);
+        moveHorace(dt);
 
         // Eat green star flowers
         for (let i = 0; i < flowers.length; i++) {
           const f = flowers[i];
-          if (!f.eaten && Math.hypot(horace.x - f.x, horace.y - f.y) < 0.42) {
+          if (!f.eaten && Math.hypot(horace.x - f.x, horace.y - f.y) < 10) {
             f.eaten = true;
             flowerCombo++;
             addScore(10);
             sfx.flower(flowerCombo);
-            spawnBurst(f.x, f.y, '#16a34a', 5);
+            spawnBurst(f.x, f.y, '#54b430', 5);
           }
         }
 
-        // Collect alarm bells
-        for (let i = 0; i < bells.length; i++) {
-          const b = bells[i];
-          if (!b.taken && Math.hypot(horace.x - b.x, horace.y - b.y) < 0.48) {
-            b.taken = true;
-            panicTimer = 7.5;
-            guardEatStreak = 0;
-            addScore(50);
-            sfx.bell();
-            addPopup(b.x, b.y - 0.3, 'RING! +50', '#a21caf');
-            spawnBurst(b.x, b.y, '#d946ef', 10);
-          }
+        // Collect alarm bell
+        if (bell && !bell.taken && Math.hypot(horace.x - bell.x, horace.y - bell.y) < 11) {
+          bell.taken = true;
+          panicTimer = 7.5;
+          guardEatStreak = 0;
+          addScore(100);
+          sfx.bell();
+          addPopup(bell.x, bell.y - 6, 'RING! +100', '#b400a0');
+          spawnBurst(bell.x, bell.y, '#d946ef', 10);
         }
 
         // Unlock Exit once all flowers are eaten!
         if (!exitOpen && remainingFlowers() === 0) {
           exitOpen = true;
           sfx.clear();
-          addPopup(COLS - 1.5, currentPark.exitY - 0.45, 'EXIT OPEN!', '#15803d');
+          addPopup(curLevel.exit[0] - 32, curLevel.exit[1] - 10, 'EXIT OPEN!', '#2b7518');
         }
 
-        // Advance when Horace exits through the bottom-right arrow door
-        if (exitOpen && horace.x >= COLS - 0.4) {
-          const bonus = 200 + parkNum * 50;
+        // Advance when Horace walks out the Exit arrow
+        if (exitOpen && horace.x >= W - 2 && Math.abs(horace.y - curLevel.exit[1]) <= 15) {
+          const bonus = 200 + levelNum * 50;
           addScore(bonus);
           sfx.clear();
           state = 'clear';
           stateTimer = 1.4;
-          addPopup(COLS / 2, ROWS / 2, `PARK CLEARED! +${bonus}`, '#15803d');
+          addPopup(W / 2, H / 2, `LEVEL ${levelNum} CLEAR! +${bonus}`, '#2b7518');
           updateHUD();
           return;
         }
 
-        // Update park attendants & collisions
+        // Guards & collisions
         for (let i = 0; i < guards.length; i++) {
           const g = guards[i];
-          updateGuardAI(g, dt);
+          updateGuard(g, dt);
 
-          if (g.state === 'normal' && Math.hypot(horace.x - g.x, horace.y - g.y) < 0.52) {
+          if (g.state === 'normal' && Math.hypot(horace.x - g.x, horace.y - g.y) < 10.5) {
             if (panicTimer > 0) {
               guardEatStreak++;
               const pts = 200 * guardEatStreak;
@@ -1206,19 +996,19 @@
               g.state = 'eaten';
               g.respawnTimer = 4.2;
               sfx.chompGuard();
-              addPopup(g.x, g.y - 0.3, `+${pts}`, '#0022bb');
+              addPopup(g.x, g.y - 6, `+${pts}`, '#0000c0');
               spawnBurst(g.x, g.y, '#0ea5e9', 10);
             } else if (horace.invuln <= 0) {
               passes -= 1;
               sfx.caught();
-              spawnBurst(horace.x, horace.y, '#c026d3', 12);
+              spawnBurst(horace.x, horace.y, '#b400a0', 12);
               if (passes <= 0) {
                 state = 'gameover';
                 updateHUD();
                 showOverlay(
                   'Park Closed',
                   'GAME OVER',
-                  `Horace reached Park ${parkNum}. Ready to play again?`,
+                  `Horace reached Level ${levelNum}. Ready for another run?`,
                   'PLAY AGAIN',
                   `SCORE ${score}  •  HIGH ${hiScore}`
                 );
@@ -1235,284 +1025,178 @@
         updateHUD();
       }
 
-      // --- Drawing Helpers (Authentic 1982 ZX Spectrum style) ---
-      function traceWalls() {
-        ctx.beginPath();
-        // Horizontal wall segments
-        for (let y = 0; y <= ROWS; y++) {
-          for (let x = 0; x < COLS; x++) {
-            if (currentPark.H[y][x] === 1) {
-              const x1 = PAD_X + x * TILE;
-              const x2 = x1 + TILE;
-              const py = PAD_Y + y * TILE;
-              ctx.moveTo(x1, py);
-              ctx.lineTo(x2, py);
-            }
-          }
-        }
-        // Vertical wall segments (leave Entry/Exit gaps open!)
-        for (let y = 0; y < ROWS; y++) {
-          for (let x = 0; x <= COLS; x++) {
-            if (currentPark.V[y][x] !== 1) continue;
-            if (x === 0 && y === currentPark.entryY) continue;
-            if (x === COLS && y === currentPark.exitY) continue;
-            const px = PAD_X + x * TILE;
-            const y1 = PAD_Y + y * TILE;
-            const y2 = y1 + TILE;
-            ctx.moveTo(px, y1);
-            ctx.lineTo(px, y2);
-          }
-        }
-      }
-
+      // --- Rendering ---
       function drawArrowPair(px, py, color) {
         ctx.save();
         ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.6;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        [-5, 5].forEach((dy) => {
+        [-4, 4].forEach((dy) => {
           ctx.beginPath();
-          ctx.moveTo(px - 6, py + dy);
-          ctx.lineTo(px + 5, py + dy);
-          ctx.moveTo(px + 1, py + dy - 3.5);
-          ctx.lineTo(px + 5, py + dy);
-          ctx.lineTo(px + 1, py + dy + 3.5);
+          ctx.moveTo(px - 4.5, py + dy);
+          ctx.lineTo(px + 3.5, py + dy);
+          ctx.moveTo(px + 0.5, py + dy - 2.6);
+          ctx.lineTo(px + 3.5, py + dy);
+          ctx.lineTo(px + 0.5, py + dy + 2.6);
           ctx.stroke();
         });
         ctx.restore();
       }
 
-      function drawStarFlower(cx, cy) {
-        const p = cellToPx(cx, cy);
+      function drawFlower(x, y) {
         ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.strokeStyle = currentPark.flowerColor;
-        ctx.lineWidth = 2;
+        ctx.translate(x, y);
+        ctx.strokeStyle = '#54b430';
+        ctx.lineWidth = 1.25;
         ctx.lineCap = 'round';
-        // Crisp 6-point retro green asterisk flower
         for (let i = 0; i < 3; i++) {
           const ang = (Math.PI / 3) * i;
-          const dx = Math.cos(ang) * 5.2;
-          const dy = Math.sin(ang) * 5.2;
+          const dx = Math.cos(ang) * 3.1;
+          const dy = Math.sin(ang) * 3.1;
           ctx.beginPath();
           ctx.moveTo(-dx, -dy);
           ctx.lineTo(dx, dy);
           ctx.stroke();
         }
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = '#f8f8f8';
         ctx.beginPath();
-        ctx.arc(0, 0, 1.5, 0, Math.PI * 2);
+        ctx.arc(0, 0, 0.9, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      function drawAlarmBell(b) {
-        const p = cellToPx(b.x, b.y);
+      function drawBell(b) {
         const swing = Math.sin(animTime * 9) * 0.2;
         ctx.save();
-        ctx.translate(p.x, p.y);
+        ctx.translate(b.x, b.y);
         ctx.rotate(swing);
-        // Classic magenta/pink bell
-        ctx.fillStyle = '#c026d3';
+        ctx.fillStyle = '#b400a0';
         ctx.beginPath();
-        ctx.moveTo(-5, -6);
-        ctx.lineTo(7, 0);
-        ctx.lineTo(-5, 6);
+        ctx.moveTo(-4, -5);
+        ctx.lineTo(5.5, 0);
+        ctx.lineTo(-4, 5);
         ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = '#86198f';
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#701a75';
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.moveTo(-5, 0);
-        ctx.lineTo(-5, 9);
+        ctx.moveTo(-4, -1);
+        ctx.lineTo(-4, 7);
         ctx.stroke();
         ctx.restore();
       }
 
       function drawHorace(h) {
         if (h.invuln > 0 && Math.floor(animTime * 14) % 2 === 0 && state === 'playing') return;
-        const p = cellToPx(h.x, h.y);
-        const walk = h.moving ? Math.sin(animTime * 16) * 3.5 : 0;
-
+        const walk = h.moving ? Math.sin(animTime * 16) * 2.2 : 0;
         ctx.save();
-        ctx.translate(p.x, p.y);
-
-        // Little magenta legs (classic Spectrum Horace silhouette)
-        ctx.strokeStyle = '#c026d3';
-        ctx.lineWidth = 3;
+        ctx.translate(h.x, h.y);
+        ctx.strokeStyle = '#b400a0';
+        ctx.lineWidth = 2;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(-4, 4); ctx.lineTo(-5 + walk, 10.5);
-        ctx.moveTo(4, 4); ctx.lineTo(5 - walk, 10.5);
+        ctx.moveTo(-2.5, 2.5); ctx.lineTo(-3 + walk, 6.2);
+        ctx.moveTo(2.5, 2.5); ctx.lineTo(3 - walk, 6.2);
         ctx.stroke();
-
-        // Round magenta body
-        ctx.fillStyle = '#c026d3';
-        ctx.strokeStyle = '#86198f';
-        ctx.lineWidth = 1.5;
+        ctx.fillStyle = '#b400a0';
         ctx.beginPath();
-        ctx.arc(0, -1, 9.2, 0, Math.PI * 2);
+        ctx.arc(0, -0.5, 5.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.stroke();
-
-        // Big expressive white eyes looking in move direction
         const d = DIRS[h.dir];
-        const ex = d.x * 1.8;
-        const ey = d.y * 1.5;
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(-3.5 + ex * 0.4, -3 + ey * 0.4, 3.1, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(3.5 + ex * 0.4, -3 + ey * 0.4, 3.1, 0, Math.PI * 2); ctx.fill();
-
+        ctx.beginPath(); ctx.arc(-2 + d.x * 0.6, -1.6 + d.y * 0.5, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(2 + d.x * 0.6, -1.6 + d.y * 0.5, 1.8, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(-3.5 + ex, -3 + ey, 1.5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(3.5 + ex, -3 + ey, 1.5, 0, Math.PI * 2); ctx.fill();
-
-        // Smiling chomping mouth
-        const chomp = h.moving ? (Math.sin(animTime * 18) * 0.5 + 0.5) * 2.5 : 0.8;
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.ellipse(ex * 0.4, 3.1, 3.6, 1.1 + chomp * 0.6, 0, 0, Math.PI * 2);
-        ctx.fill();
-
+        ctx.beginPath(); ctx.arc(-2 + d.x * 1.1, -1.6 + d.y * 0.9, 0.85, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(2 + d.x * 1.1, -1.6 + d.y * 0.9, 0.85, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
-      function drawAttendant(g) {
-        const p = cellToPx(g.x, g.y);
+      function drawGuard(g) {
         const scared = panicTimer > 0 && g.state === 'normal';
         const flashing = scared && panicTimer < 2.2 && Math.floor(animTime * 12) % 2 === 0;
-
         ctx.save();
-        ctx.translate(p.x, p.y);
-
+        ctx.translate(g.x, g.y);
         if (g.state === 'eaten') {
-          ctx.fillStyle = '#0022bb';
-          ctx.beginPath(); ctx.arc(-3.2, -1, 2.1, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(3.2, -1, 2.1, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0000c0';
+          ctx.beginPath(); ctx.arc(-2, -1, 1.3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(2, -1, 1.3, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
           return;
         }
-
-        const bob = Math.sin(animTime * 12 + g.id) * 1.4;
-        ctx.translate(0, bob);
-
-        // Classic brown oval park attendant head/body
         ctx.fillStyle = flashing ? '#60a5fa' : (scared ? '#2563eb' : '#6b3e1f');
         ctx.beginPath();
-        ctx.ellipse(0, 0, 8.8, 10.6, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 5.2, 6.2, 0, 0, Math.PI * 2);
         ctx.fill();
-
-        // Big white eyes
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.ellipse(-3.2, -2.5, 2.8, 2.2, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(3.2, -2.5, 2.8, 2.2, 0, 0, Math.PI * 2); ctx.fill();
-
+        ctx.beginPath(); ctx.ellipse(-2, -1.5, 1.6, 1.3, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(2, -1.5, 1.6, 1.3, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.arc(-3.2, -2.5, 1.3, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(3.2, -2.5, 1.3, 0, Math.PI * 2); ctx.fill();
-
-        // Mouth
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        if (scared) {
-          ctx.moveTo(-3.5, 4); ctx.lineTo(-1.2, 2.8); ctx.lineTo(1.2, 4); ctx.lineTo(3.5, 2.8);
-        } else {
-          ctx.moveTo(-3.2, 3.8); ctx.lineTo(3.2, 3.8);
-        }
-        ctx.stroke();
-
+        ctx.beginPath(); ctx.arc(-2, -1.5, 0.75, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(2, -1.5, 0.75, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
-      // --- Render ---
       function render() {
-        // Crisp white park background
-        ctx.fillStyle = currentPark.bgColor;
-        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        ctx.fillStyle = '#f8f8f8';
+        ctx.fillRect(0, 0, W, H);
 
-        // Double-line Spectrum blue walls (outer thick line + inner white line)
-        ctx.lineCap = 'square';
-        ctx.lineJoin = 'miter';
-        ctx.strokeStyle = currentPark.wallColor;
-        ctx.lineWidth = 7;
-        traceWalls();
-        ctx.stroke();
+        const img = wallImages[levelIdx];
+        if (img && img.complete) {
+          ctx.drawImage(img, 0, 0, W, H);
+        }
 
-        ctx.strokeStyle = currentPark.bgColor;
-        ctx.lineWidth = 2.6;
-        traceWalls();
-        ctx.stroke();
+        drawArrowPair(curLevel.entry[0], curLevel.entry[1], '#bc4000');
+        const exitCol = exitOpen ? (Math.floor(animTime * 8) % 2 === 0 ? '#16a34a' : '#54b430') : '#bc4000';
+        drawArrowPair(curLevel.exit[0], curLevel.exit[1], exitCol);
 
-        // Entry arrow pair (left wall, row 3)
-        const entryPx = PAD_Y + (currentPark.entryY + 0.5) * TILE;
-        drawArrowPair(11, entryPx, '#c2410c');
-
-        // Exit arrow pair (bottom-right wall, row 6)
-        const exitPx = PAD_Y + (currentPark.exitY + 0.5) * TILE;
-        const exitColor = exitOpen
-          ? (Math.floor(animTime * 8) % 2 === 0 ? '#16a34a' : '#22c55e')
-          : '#c2410c';
-        drawArrowPair(CANVAS_W - 12, exitPx, exitColor);
-
-        // Green star flowers
         for (let i = 0; i < flowers.length; i++) {
-          if (!flowers[i].eaten) drawStarFlower(flowers[i].x, flowers[i].y);
+          if (!flowers[i].eaten) drawFlower(flowers[i].x, flowers[i].y);
         }
 
-        // Alarm bells
-        for (let i = 0; i < bells.length; i++) {
-          if (!bells[i].taken) drawAlarmBell(bells[i]);
-        }
+        if (bell && !bell.taken) drawBell(bell);
 
-        // Characters
         if (horace) drawHorace(horace);
-        for (let i = 0; i < guards.length; i++) drawAttendant(guards[i]);
+        for (let i = 0; i < guards.length; i++) drawGuard(guards[i]);
 
-        // Particles
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-          const pp = cellToPx(p.x, p.y);
           ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
           ctx.fillStyle = p.color;
           ctx.beginPath();
-          ctx.arc(pp.x, pp.y, p.size, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
 
-        // Floating popups
-        ctx.font = 'bold 12px ui-monospace, monospace';
+        ctx.font = 'bold 9px ui-monospace, monospace';
         ctx.textAlign = 'center';
         for (let i = 0; i < popups.length; i++) {
-          const pop = popups[i];
-          const pp = cellToPx(pop.x, pop.y);
-          ctx.globalAlpha = Math.max(0, pop.life / pop.maxLife);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillText(pop.text, pp.x + 1, pp.y + 1);
-          ctx.fillStyle = pop.color;
-          ctx.fillText(pop.text, pp.x, pp.y);
+          const pp = popups[i];
+          ctx.globalAlpha = Math.max(0, pp.life / pp.maxLife);
+          ctx.fillStyle = '#f8f8f8';
+          ctx.fillText(pp.text, pp.x + 0.8, pp.y + 0.8);
+          ctx.fillStyle = pp.color;
+          ctx.fillText(pp.text, pp.x, pp.y);
         }
         ctx.globalAlpha = 1;
       }
 
-      // --- Main Loop ---
+      // --- Loop ---
       let lastTime = 0;
       function loop(ts) {
         if (!lastTime) lastTime = ts;
         const dt = Math.min(0.05, (ts - lastTime) / 1000);
         lastTime = ts;
-
         update(dt);
         render();
         requestAnimationFrame(loop);
       }
 
-      // --- Boot ---
       setupCanvas();
       window.addEventListener('resize', setupCanvas);
-      loadPark(1, false);
+      loadLevel(1, false);
       updateHUD();
       requestAnimationFrame(loop);
     })();
