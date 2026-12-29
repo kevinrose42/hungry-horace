@@ -343,7 +343,7 @@
     <div class="status-strip">
       <span id="levelVal">LEVEL 1</span>
       <div id="panicBadge" class="panic-badge hidden">BELL! 7s</div>
-      <div id="exitBadge" class="exit-badge hidden">EXIT OPEN &rarr;</div>
+      <div id="exitBadge" class="exit-badge hidden">ALL CLEAR! &rarr;</div>
       <div class="flowers-left">
         <span class="flower-dot">*</span>
         <span id="flowersLeftVal">0 left</span>
@@ -357,7 +357,7 @@
         <div id="overlayBadge" class="overlay-badge">Classic C64 / Spectrum</div>
         <h1 id="overlayTitle" class="overlay-title">HUNGRY HORACE</h1>
         <p id="overlayDesc" class="overlay-desc">
-          All 4 authentic parks! Eat every <span class="hl-grn">green flower</span>, grab the <span class="hl-mag">alarm bell</span> to chomp guards, then run out the <span class="hl-org">exit &rarr;</span>!
+          All 4 classic parks! Eat <span class="hl-grn">flowers</span> (+10), grab the <span class="hl-mag">bell</span> (+100) to throw out guards (+100), grab dropped fruit (+100), and escape via the <span class="hl-org">exit &rarr;</span> anytime!
         </p>
         <div id="overlayStats" class="overlay-stats hidden"></div>
         <button id="startBtn" class="start-btn" type="button">PLAY</button>
@@ -556,7 +556,8 @@
       let panicTimer = 0;
       let guardEatStreak = 0;
       let stateTimer = 0;
-      let exitOpen = false;
+      let exitOpen = true;
+      let allFlowersBonusGiven = false;
       let animTime = 0;
       let particles = [];
       let popups = [];
@@ -631,7 +632,8 @@
           tunnelCooldown: 0,
         }));
 
-        exitOpen = false;
+        exitOpen = true;
+        allFlowersBonusGiven = false;
         panicTimer = 0;
         guardEatStreak = 0;
         flowerCombo = 0;
@@ -713,7 +715,7 @@
         } else {
           panicBadge.classList.add('hidden');
         }
-        exitBadge.classList.toggle('hidden', !exitOpen);
+        exitBadge.classList.toggle('hidden', !allFlowersBonusGiven);
       }
 
       function showOverlay(badge, title, desc, btnText, statsText = '') {
@@ -958,6 +960,7 @@
       }
 
       function updateGuard(g, dt) {
+        if (g.state === 'gone') return;
         if (g.state === 'eaten') {
           g.respawnTimer -= dt;
           const dx = g.spawnX - g.x;
@@ -1084,7 +1087,7 @@
           const fr = fruits[i];
           fr.life -= dt;
           if (Math.hypot(horace.x - fr.x, horace.y - fr.y) < 11) {
-            const pts = fr.type === 'strawberry' ? 300 : 200;
+            const pts = 100;
             addScore(pts);
             sfx.fruit();
             addPopup(fr.x, fr.y - 6, `+${pts}`, '#b02834');
@@ -1106,21 +1109,20 @@
           spawnBurst(bell.x, bell.y, '#d946ef', 10);
         }
 
-        // Unlock Exit once all flowers are eaten!
-        if (!exitOpen && remainingFlowers() === 0) {
-          exitOpen = true;
+        // Bonus once all flowers in the park are eaten
+        if (!allFlowersBonusGiven && remainingFlowers() === 0) {
+          allFlowersBonusGiven = true;
+          addScore(100);
           sfx.clear();
-          addPopup(curLevel.exit[0] - 32, curLevel.exit[1] - 10, 'EXIT OPEN!', '#2b7518');
+          addPopup(curLevel.exit[0] - 34, curLevel.exit[1] - 10, 'ALL FLOWERS! +100', '#2b7518');
         }
 
-        // Advance when Horace walks out the Exit arrow
-        if (exitOpen && horace.x >= W - 2 && Math.abs(horace.y - curLevel.exit[1]) <= 15) {
-          const bonus = 200 + levelNum * 50;
-          addScore(bonus);
+        // Authentic rule: Horace can exit the park at ANY time through the Exit arrow
+        if (horace.x >= W - 2 && Math.abs(horace.y - curLevel.exit[1]) <= 15) {
           sfx.clear();
           state = 'clear';
-          stateTimer = 1.4;
-          addPopup(W / 2, H / 2, `LEVEL ${levelNum} CLEAR! +${bonus}`, '#2b7518');
+          stateTimer = 1.1;
+          addPopup(W / 2, H / 2, `LEVEL ${levelNum} COMPLETE!`, '#2b7518');
           updateHUD();
           return;
         }
@@ -1133,14 +1135,12 @@
 
           if (g.state === 'normal' && Math.hypot(horace.x - g.x, horace.y - g.y) < 10.5) {
             if (panicTimer > 0) {
-              guardEatStreak++;
-              const pts = 200 * guardEatStreak;
+              const pts = 100;
               addScore(pts);
-              g.state = 'eaten';
-              g.respawnTimer = 4.2;
+              g.state = 'gone'; // Thrown out of the park for this section (authentic rule)
               sfx.chompGuard();
-              addPopup(g.x, g.y - 6, `+${pts}`, '#0000c0');
-              spawnBurst(g.x, g.y, '#0ea5e9', 10);
+              addPopup(g.x, g.y - 6, '+100', '#0000c0');
+              spawnBurst(g.x, g.y, '#784418', 10);
               if (fruits.length < 3) {
                 const type = Math.random() < 0.5 ? 'cherry' : 'strawberry';
                 fruits.push({ x: g.x, y: g.y, type, life: 14 });
@@ -1293,6 +1293,7 @@
       function drawGuard(g) {
         const scared = panicTimer > 0 && g.state === 'normal';
         const flashing = scared && panicTimer < 2.2 && Math.floor(animTime * 12) % 2 === 0;
+        if (g.state === 'gone') return;
         if (g.state === 'eaten') {
           ctx.save();
           ctx.translate(g.x, g.y);
@@ -1331,7 +1332,7 @@
         }
 
         drawArrowPair(curLevel.entry[0], curLevel.entry[1], '#bc4000');
-        const exitCol = exitOpen ? (Math.floor(animTime * 8) % 2 === 0 ? '#16a34a' : '#54b430') : '#bc4000';
+        const exitCol = allFlowersBonusGiven ? (Math.floor(animTime * 8) % 2 === 0 ? '#16a34a' : '#54b430') : '#bc4000';
         drawArrowPair(curLevel.exit[0], curLevel.exit[1], exitCol);
 
         for (let i = 0; i < flowers.length; i++) {
