@@ -806,8 +806,9 @@
 
       function isWall(tx, ty) {
         if (ty < 0 || ty >= ROWS) return true;
-        // Wrap-around side tunnel
-        if (tx < 0 || tx >= COLS) return false;
+        // Wrap-around side tunnel only on rows where the edge tile is open
+        if (tx < 0) return grid[ty][0] === 1;
+        if (tx >= COLS) return grid[ty][COLS - 1] === 1;
         return grid[ty][tx] === 1;
       }
 
@@ -913,7 +914,7 @@
         if (horace) {
           horace.nextDir = dirName;
           // Immediate reversal feels ultra snappy on mobile
-          if (dirName === OPPOSITE[horace.dir] && canMove(Math.round(horace.x), Math.round(horace.y), dirName)) {
+          if (dirName === OPPOSITE[horace.dir]) {
             horace.dir = dirName;
           }
         }
@@ -1033,11 +1034,14 @@
         const nx = ent.x + d.x * step;
         const ny = ent.y + d.y * step;
 
-        // Check wall ahead before crossing past tile center
-        const targetTileX = d.x > 0 ? Math.floor(nx + 0.49) : d.x < 0 ? Math.ceil(nx - 0.49) : cx;
-        const targetTileY = d.y > 0 ? Math.floor(ny + 0.49) : d.y < 0 ? Math.ceil(ny - 0.49) : cy;
+        // Prevent crossing past the current tile center into an adjacent wall
+        const blocked =
+          (d.x > 0 && nx > cx && isWall(cx + 1, cy)) ||
+          (d.x < 0 && nx < cx && isWall(cx - 1, cy)) ||
+          (d.y > 0 && ny > cy && isWall(cx, cy + 1)) ||
+          (d.y < 0 && ny < cy && isWall(cx, cy - 1));
 
-        if (isWall(targetTileX, targetTileY)) {
+        if (blocked) {
           ent.x = cx;
           ent.y = cy;
           ent.moving = false;
@@ -1050,7 +1054,7 @@
           if (d.y !== 0) ent.x += (cx - ent.x) * Math.min(1, dt * 16);
         }
 
-        // Side tunnel wrap
+        // Side tunnel wrap (only possible on open tunnel rows)
         if (ent.x < -0.5) ent.x = COLS - 0.5;
         if (ent.x > COLS - 0.5) ent.x = -0.5;
       }
